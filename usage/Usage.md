@@ -485,7 +485,7 @@ Syntax:
 Cart::hasItem($itemHash);
 ```
 
-### Get the specified cart item
+### Get the specific cart item
 Syntax:
 
 ```php
