@@ -6,5 +6,5 @@
     - [Use built-in tax system](#use-built-in-tax-system)
     - [Default tax rate](#default-tax-rate)
     - [Default rules of actions](#default-rules-of-actions)
-2. [Basic usage](#basic-usage)
-3.
+1. [Basic usage](#basic-usage)
+2. [Advanced usage](#advanced-usage)
