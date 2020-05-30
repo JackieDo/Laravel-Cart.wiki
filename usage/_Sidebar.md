@@ -1,5 +1,5 @@
 ### Usage overview
-***
+---
 1. [Configuration](#configuration)
     - [Default cart name](#default-cart-name)
     - [None commercial carts](#none-commercial-carts)
