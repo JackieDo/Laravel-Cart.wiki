@@ -421,8 +421,8 @@ $extraInfo = $cartItem->getExtraInfo();
 The added item has a few helpful methods:
 
 * `getDetails($withActions = true)`:
-    - Description: Retrieve all details information of added item.
-    - Return: Laravel collection
+    - Description: Retrieve all details information of added item as Laravel Collection.
+    - Return: object (Jackiedo\Cart\Details extends Illuminate\Support\Collection)
 * `getCart()`:
     - Description: Retrieve the cart that this item belongs to.
     - Return: object (Jackiedo\Cart\Cart)
