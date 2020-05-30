@@ -568,7 +568,7 @@ $items = Cart::name('shopping')->getItems([
     ]
 ], false);
 
-// Get all cart items that have the quantity attribute greater then or equal to 10
+// Get all cart items that have the quantity attribute greater than or equal to 10
 $items = Cart::name('shopping')->getItems(function($item) {
     return $item->getQuantity() >= 10;
 });
