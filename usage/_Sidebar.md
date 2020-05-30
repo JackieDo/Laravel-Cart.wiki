@@ -16,5 +16,8 @@
 - [Sum the quantities of items in the cart](#sum-the-quantities-of-items-in-the-cart)
 - [Get the total amount of the cart](#get-the-total-amount-of-the-cart)
 - [Get details information of cart as a Laravel Collection](#get-details-information-of-cart-as-a-Laravel-Collection)
+- [Set the extended information for the cart](#set-the-extended-information-for-the-cart)
+- [Get the extended information of the cart](#get-the-extended-information-of-the-cart)
+- [Remove the extended information of the cart](#remove-the-extended-information-of-the-cart)
 
 ### [Advanced usage](#advanced-usage)

@@ -732,3 +732,103 @@ class TestCartController extends Controller {
 }
 
 ```
+
+### Set the extended information for the cart
+Syntax:
+
+```php
+/**
+ * Set value for one or some extended informations of the cart
+ * using "dot" notation
+ *
+ * @param  string|array $information The information want to set
+ * @param  mixed        $value       The value of information
+ *
+ * @return $this
+ */
+Cart::setExtraInfo($information, $value = null);
+```
+
+This method works quite similar to Laravel's `Arr::set()` method. The thing is, it returns the current cart. So you can call it continuously. Example:
+
+```php
+$cart = Cart::name('shopping');
+
+$cart->setExtraInfo('shipping.address', '123 ABCD Street, Dist DEF...')->setExtraInfo('shipping.receiver_name', 'Jackie Do');
+
+// Or
+$cart->setExtraInfo([
+    'shipping.address'       => '123 ABCD Street, Dist DEF...',
+    'shipping.receiver_name' => 'Jackie Do'
+]);
+
+// Or
+$cart->setExtraInfo([
+    'shipping' => [
+        'address'       => '123 ABCD Street, Dist DEF...',
+        'receiver_name' => 'Jackie Do'
+    ]
+]);
+```
+
+### Get the extended information of the cart
+Syntax:
+
+```php
+/**
+ * Get value of one or some extended informations of the cart
+ * using "dot" notation
+ *
+ * @param  null|string|array $information The information want to get
+ * @param  mixed             $default     The return value if information does not exist
+ *
+ * @return mixed
+ */
+Cart::getExtraInfo($information = null, $default = null);
+```
+
+Example:
+
+```php
+$shippingAddress = $cart->getExtraInfo('shipping.address');
+
+// Or get all information about shipping
+$shippingInfo = $cart->getExtraInfo('shipping');
+
+// Or get all extra information
+$extraInfo = $cart->getExtraInfo();
+```
+
+### Remove the extended information of the cart
+Syntax:
+
+```php
+/**
+ * Remove one or some extended informations of the cart
+ * using "dot" notation
+ *
+ * @param  null|string|array $information The information want to remove
+ *
+ * @return $this
+ */
+Cart::removeExtraInfo($information = null);
+```
+
+Example:
+
+```php
+// Remove one specific information
+$cart->removeExtraInfo('shipping.receiver_name');
+
+// Or remove some specific information
+$cart->removeExtraInfo([
+    'information_1',
+    'information_2',
+]);
+
+// Or remove all information
+$cart->removeExtraInfo();
+```
+
+## Advanced usage
+...
