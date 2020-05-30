@@ -33,12 +33,99 @@ The available keys and values ​​of this setting are:
 | allow_others_disable | true / false                                                                  |
 | disable_others       | null / 'previous_actions' / 'same_group_previous_actions' / 'previous_groups' |
 | include_calculations | null / 'previous_actions' / 'same_group_previous_actions' / 'previous_groups' |
-| max_amount           | null / float number                                                           |
-| min_amount           | null / float number                                                           |
+| max_amount           | null / a float number                                                         |
+| min_amount           | null / a float number                                                         |
 
 These values ​​will be explained in more detail below
 
 #### Action groups order
 The `action_groups_order` setting allows to prioritize groups of actions in ascending order. If not set, actions will be sorted according to the time of applied. In contrast, the actions will be sorted by groups order first, then sorted by the time of applied.
 
+## Basic usage
+
+### The Cart facade
+Laravel Cart has a facade with name is `Jackiedo\Cart\Facades\Cart`. You can do any cart operation through this facade:
+
+Example:
+
+```php
+<?php namespace YourNamespace;
+
+use Jackiedo\Cart\Facades\Cart;
+
+class YourClass
+{
 ...
+    $variable = Cart::doSomething();
+...
+}
+```
+
+### Dependency injection
+Sine version 2.x of this package, it's possibly to use dependency injection to inject an instance of the Cart class into your controller or other class. In version 3.x, this feature is the same.
+
+Example:
+
+```php
+<?php namespace App\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests;
+use App\Product;
+use Illuminate\Http\Request;
+use Jackiedo\Cart\Cart;
+
+class TestCartController extends Controller {
+
+    protected $cart;
+
+    public function __construct(Cart $cart)
+    {
+        $this->cart = $cart;
+    }
+
+    public function content()
+    {
+        $cartItems = $this->cart->name('shopping')->getItems();
+    }
+
+    public function addItem()
+    {
+        ...
+        $cartItem = $this->cart->name('shopping')->addItem([
+            ...
+        ]);
+    }
+}
+
+```
+
+### Name your carts
+Laravel Cart supports working with multiple carts. This is useful for using different carts for different management purposes, such as shopping cart, recently viewed, compared items... So, to be able to distinguish between the shopping carts, use the `name($cartName)` method to specify the shopping carts you need to work with.
+
+Example:
+
+```php
+// Select the cart with named is `shopping` to work.
+$cart = Cart::name('shopping');
+
+// Perform a something with this instance
+$cart->doSomething();
+
+// Switch to `compared_items` cart and do something
+Cart::name('wishlist')->doSomething();
+
+// Do another thing also with `compared_items` cart
+Cart::doAnother();
+
+// Switch to `recently_viewed` cart and do something
+Cart::name('recently_viewed')->doSomething();
+
+// Go back to work with `shopping` cart
+Cart::name('shopping')->doSomething();
+...
+```
+
+**Note:**
+- There is always a default cart name set in the configuration file (see [here](#default_cart_name)), so if you don't name the shopping cart, it always has a name.
+- Always keep in mind that the current active cart is the cart with the name you last specified.
