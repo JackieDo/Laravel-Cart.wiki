@@ -42,7 +42,6 @@ These values ​​will be explained in more detail below
 The `action_groups_order` setting allows to prioritize groups of actions in ascending order. If not set, actions will be sorted according to the time of applied. In contrast, the actions will be sorted by groups order first, then sorted by the time of applied.
 
 ## Basic usage
-
 ### The Cart facade
 Laravel Cart has a facade with name is `Jackiedo\Cart\Facades\Cart`. You can do any cart operation through this facade:
 
@@ -100,9 +99,11 @@ class TestCartController extends Controller {
 
 ```
 
-### Name of the cart
+### Name of the carts
 #### Identify cart to work by name
 Laravel Cart supports working with multiple carts. This is useful for using different carts for different management purposes, such as shopping cart, recently viewed, compared items... So, to be able to distinguish between the shopping carts, use the following syntax to specify the cart you need to work with:
+
+Syntax:
 
 ```php
     /**
@@ -112,7 +113,7 @@ Laravel Cart supports working with multiple carts. This is useful for using diff
      *
      * @return Jackiedo\Cart\Cart
      */
-    $cart = Cart::name($cartName);
+    $cart = Cart::name($name);
 ```
 
 Example:
@@ -124,10 +125,10 @@ $cart = Cart::name('shopping');
 // Perform a something with this instance
 $cart->doSomething();
 
-// Switch to `compared_items` cart and do something
+// Switch to `wishlist` cart and do something
 Cart::name('wishlist')->doSomething();
 
-// Do another thing also with `compared_items` cart
+// Do another thing also with `wishlist` cart
 Cart::doAnother();
 
 // Switch to `recently_viewed` cart and do something
@@ -145,6 +146,8 @@ Cart::name('shopping')->doSomething();
 #### Get the name of current cart
 Whenever you need to know the name of the current cart, you use the following syntax:
 
+Syntax:
+
 ```php
     /**
      * Get the current cart name
@@ -154,4 +157,63 @@ Whenever you need to know the name of the current cart, you use the following sy
     $name = Cart::getName();
 ```
 
+Example:
 
+```php
+// Select the cart with named is `shopping` to do something.
+Cart::name('shopping')->doSomething();
+
+// Switch to `wishlist` cart and do something
+Cart::name('wishlist')->doSomething();
+
+// get current cart name
+$currentCartName = Cart::getName(); // wishlist
+...
+```
+
+### The cart instances
+You already know how to use the `name()` method to specify cart to work with. But keep in mind, it's just switching between carts with a single cart instance. Example:
+
+```php
+// Select the cart with named is `shopping` and assign to the variable.
+$shoppingCart = Cart::name('shopping');
+
+// Select the cart with named is `wishlist` and assign to the variable.
+$wishlistCart = Cart::name('wishlist');
+
+// Get name of shopping cart
+$name = $shoppingCart->getName(); // wishlist
+
+// Compare carts
+return $shoppingCart === $wishlistCart ? 'True' : 'False'; // True, because these two variables are just an object.
+```
+
+Therefore, if you want to work with different shopping carts through separate instances, use the following syntax:
+
+```php
+    /**
+     * Create an another cart instance with the specific name
+     *
+     * @param  string|null $name The cart name
+     *
+     * @return Jackiedo\Cart\Cart
+     */
+    $cart = Cart::newInstance($name);
+```
+
+Example:
+
+```php
+// Select the cart with named is `shopping` and assign to the variable.
+$shoppingCart = Cart::name('shopping');
+
+// Create new cart instance and use the cart with named is `wishlist`.
+$wishlistCart = Cart::newInstance('wishlist');
+
+// Get names
+$name1 = $shoppingCart->getName(); // shopping
+$name2 = $wishlistCart->getName(); // wishlist
+
+// Compare carts
+return $shoppingCart === $wishlistCart ? 'True' : 'False'; // False, because these two variables are separate objects
+```
