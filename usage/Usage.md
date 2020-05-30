@@ -97,7 +97,7 @@ Cart::name('shopping')->doSomething();
 ```
 
 **Note:**
-- There is always a default cart name set in the configuration file (see [here](#default-cart-name)), so the first line of code you call to this package, that cart will be the cart with the name you have set up in the configuration file.
+- There is always a default cart name set in the configuration file (see [here](https://github.com/JackieDo/Laravel-Cart/wiki/Install-and-Config#default-cart-name)), so the first line of code you call to this package, that cart will be the cart with the name you have set up in the configuration file.
 - Always keep in mind that the current active cart is the cart with the name you last specified.
 
 #### Get the name of current cart
@@ -186,7 +186,7 @@ return $cart2 === $cart3 ? 'True' : 'False';
 - Using the `newInstance()` method is like having two people using two baskets or even using the same baskets in the supermarket.
 
 ### Use cart for commercial purposes or not
-Whenever creating a cart, it can be used for commercial purposes or not. That depends on whether the cart name is listed in the `none_commercial_carts` setting in the configuration file (see [here](#none-commercial-carts)). Non-commercial carts are the carts have no information regarding money. This means that these carts only record the existence of the added items, the information of quantity, price ... will always be 0.
+Whenever creating a cart, it can be used for commercial purposes or not. That depends on whether the cart name is listed in the `none_commercial_carts` setting in the configuration file (see [here](https://github.com/JackieDo/Laravel-Cart/wiki/Install-and-Config#none-commercial-carts)). Non-commercial carts are the carts have no information regarding money. This means that these carts only record the existence of the added items, the information of quantity, price ... will always be 0.
 
 You can also set this status in your code with the following syntax:
 
