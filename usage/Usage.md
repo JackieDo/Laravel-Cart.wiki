@@ -127,5 +127,5 @@ Cart::name('shopping')->doSomething();
 ```
 
 **Note:**
-- There is always a default cart name set in the configuration file (see [here](#default_cart_name)), so if you don't name the shopping cart, it always has a name.
+- There is always a default cart name set in the configuration file (see [here](#default-cart-name)), so the first line of code you call to this package, that cart will be the cart with the name you have set up in the configuration file.
 - Always keep in mind that the current active cart is the cart with the name you last specified.
