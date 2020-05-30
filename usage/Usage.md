@@ -26,13 +26,15 @@ The `default_action_rules` is the default rules attribute of action when you app
 
 The available keys and values ​​of this setting are:
 
-* `enable`               : `true`|`false`
-* `taxable`              : `true`|`false`
-* `allow_others_disable` : `true`|`false`
-* `disable_others`       : `null`|`previous_actions`|`same_group_previous_actions`|`previous_groups`
-* `include_calculations` : `null`|`previous_actions`|`same_group_previous_actions`|`previous_groups`
-* `max_amount`           : `null`|`float`
-* `min_amount`           : `null`|`float`
+| Key                  | Accepted values                                                         |
+| -------------------- | ----------------------------------------------------------------------- |
+| enable               | true / false                                                            |
+| taxable              | true / false                                                            |
+| allow_others_disable | true / false                                                            |
+| disable_others       | null / previous_actions / same_group_previous_actions / previous_groups |
+| include_calculations | null / previous_actions / same_group_previous_actions / previous_groups |
+| max_amount           | null / float                                                            |
+| min_amount           | null / float                                                            |
 
 These values ​​will be explained in more detail below
 
