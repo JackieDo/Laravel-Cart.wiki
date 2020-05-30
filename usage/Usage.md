@@ -106,14 +106,14 @@ Laravel Cart supports working with multiple carts. This is useful for using diff
 Syntax:
 
 ```php
-    /**
-     * Select a cart to work with
-     *
-     * @param  string|null $name The cart name
-     *
-     * @return Jackiedo\Cart\Cart
-     */
-    $cart = Cart::name($name);
+/**
+ * Select a cart to work with
+ *
+ * @param  string|null $name The cart name
+ *
+ * @return Jackiedo\Cart\Cart
+ */
+$cart = Cart::name($name);
 ```
 
 Example:
@@ -149,12 +149,12 @@ Whenever you need to know the name of the current cart, you use the following sy
 Syntax:
 
 ```php
-    /**
-     * Get the current cart name
-     *
-     * @return string
-     */
-    $name = Cart::getName();
+/**
+ * Get the current cart name
+ *
+ * @return string
+ */
+$name = Cart::getName();
 ```
 
 Example:
@@ -191,29 +191,112 @@ return $shoppingCart === $wishlistCart ? 'True' : 'False'; // True, because thes
 Therefore, if you want to work with different shopping carts through separate instances, use the following syntax:
 
 ```php
-    /**
-     * Create an another cart instance with the specific name
-     *
-     * @param  string|null $name The cart name
-     *
-     * @return Jackiedo\Cart\Cart
-     */
-    $cart = Cart::newInstance($name);
+/**
+ * Create an another cart instance with the specific name
+ *
+ * @param  string|null $name The cart name
+ *
+ * @return Jackiedo\Cart\Cart
+ */
+$cart = Cart::newInstance($name = null);
 ```
 
 Example:
 
 ```php
-// Select the cart with named is `shopping` and assign to the variable.
-$shoppingCart = Cart::name('shopping');
-
-// Create new cart instance and use the cart with named is `wishlist`.
-$wishlistCart = Cart::newInstance('wishlist');
+$cart1 = Cart::name('shopping');
+$cart2 = Cart::newInstance('wishlist');
+$cart3 = Cart::newInstance('wishlist');
 
 // Get names
-$name1 = $shoppingCart->getName(); // shopping
-$name2 = $wishlistCart->getName(); // wishlist
+$name1 = $cart1->getName(); // shopping
+$name2 = $cart2->getName(); // wishlist
+$name3 = $cart3->getName(); // wishlist
 
-// Compare carts
-return $shoppingCart === $wishlistCart ? 'True' : 'False'; // False, because these two variables are separate objects
+// Compare the cart1 and cart2
+// Will return False, because these two variables are separate objects
+return $cart1 === $cart2 ? 'True' : 'False';
+
+// Compare the cart2 and cart3
+// Will return True, because these two variables are separate objects but have the same properties
+return $cart2 === $cart3 ? 'True' : 'False';
 ```
+
+**Tip:**
+- Using the `name()` method is like having a person using two baskets in a supermarket.
+- Using the `newInstance()` method is like having two people using two baskets or even using the same baskets in the supermarket.
+
+### Use cart for commercial purposes or not
+Whenever creating a cart, it can be used for commercial purposes or not. That depends on whether the cart name is listed in the `none_commercial_carts` setting in the configuration file (see [here](#none-commercial-carts)). Non-commercial carts are the carts have no information regarding money. This means that these carts only record the existence of the added items, the information of quantity, price ... will always be 0.
+
+You can also set this status in your code with the following syntax:
+
+```php
+/**
+ * Change whether the cart status is used for commercial or not.
+ *
+ * @param  boolean $status
+ * @return Jackiedo\Cart\Cart
+ */
+Cart::useForCommercial($status = true);
+```
+
+Example:
+
+```php
+$shoppingCart = Cart::newInstance('shopping')->useForCommercial();
+$shoppingCart->doSomething();
+
+$recentlyViewed = Cart::newInstance('recently_viewed')->useForCommercial(false);
+$recentlyViewed->doSomething();
+```
+
+**Note:**
+- You can only set this status if the cart is empty, meaning that no items have been added, no taxes or actions have been applied.
+- To check if a cart is commercially available, simply call the `isCommercialCart()` method.
+
+### Add an item to cart
+Adding an item to the cart is really simple, you just use the `addItem()` method, with the following syntax:
+
+Syntax:
+
+```php
+/**
+ * Add an item into the items container
+ *
+ * @param  array   $attributes The item attributes
+ * @param  boolean $withEvent  Enable firing the event
+ *
+ * @return Jackiedo\Cart\Item|null
+ */
+Cart::addItem(array $attributes = [], $withEvent = true)
+```
+
+Example:
+
+```php
+$shoppingCart   = Cart::name('shopping');
+$recentlyViewed = Cart::newInstance('recently_viewed')->useForCommercial(false);
+
+$productItem  = $shoppingCart->addItem([
+    'id'       => 37,
+    'title'    => 'Polo T-shirt for men',
+    'quantity' => 2,
+    'price'    => 100,
+    ...
+]);
+
+$recentArticle  = $recentlyViewed->addItem([
+    'id'    => 2,
+    'title' => 'Demo artile on the blog',
+]);
+```
+
+Available attributes of one item:
+* (string|int) `id`: Raw id of the item, such as information from the id field in the database.
+* (string) `title`: The name of the item.
+* (int) `quantity`: Number of items to add to the cart.
+* (float) `price`: The price of the item.
+* (array) `options`: Optional item information, such as size, color...
+* (boolean) `taxable`: Determines whether this item is taxable.
+* (array) `extra_info`: Other extended information.
