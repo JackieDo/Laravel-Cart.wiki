@@ -185,7 +185,8 @@ $wishlistCart = Cart::name('wishlist');
 $name = $shoppingCart->getName(); // wishlist
 
 // Compare carts
-return $shoppingCart === $wishlistCart ? 'True' : 'False'; // True, because these two variables are just an object.
+// True, because these two variables are just an object.
+return $shoppingCart === $wishlistCart ? 'True' : 'False';
 ```
 
 Therefore, if you want to work with different shopping carts through separate instances, use the following syntax:
@@ -218,7 +219,8 @@ $name3 = $cart3->getName(); // wishlist
 return $cart1 === $cart2 ? 'True' : 'False';
 
 // Compare the cart2 and cart3
-// Will return True, because these two variables are separate objects but have the same properties
+// Will return True, because these two variables are separate objects
+// but have the same properties
 return $cart2 === $cart3 ? 'True' : 'False';
 ```
 
