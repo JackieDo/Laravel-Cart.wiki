@@ -262,14 +262,14 @@ Syntax:
 
 ```php
 /**
- * Add an item into the items container
+ * Add an item to the cart
  *
  * @param  array   $attributes The item attributes
  * @param  boolean $withEvent  Enable firing the event
  *
  * @return Jackiedo\Cart\Item|null
  */
-Cart::addItem(array $attributes = [])
+Cart::addItem(array $attributes = [], $withEvent = true)
 ```
 
 Example:
@@ -410,4 +410,257 @@ $item2 = $cart->addItem([
 
 // Compare item hash
 return $item1->getHash() === $item2->getHash() ? 'True' : 'False' // False, Because they have different prices and options
+```
+
+### Update the specific cart item
+Syntax:
+
+```php
+/**
+ * Update an item in the cart
+ *
+ * @param  string    $itemHash   The unique identifier of the item
+ * @param  int|array $attributes New quantity of item or array of new attributes to update
+ * @param  boolean   $withEvent  Enable firing the event
+ *
+ * @return Jackiedo\Cart\Item|null
+ */
+Cart::updateItem($itemHash, $attributes = [], $withEvent = true);
+```
+
+Example:
+
+```php
+$cart = Cart::name('shopping');
+$item = $cart->addItem([
+    ...
+]);
+
+$updatedItem = $cart->updateItem($item->getHash(), [
+    ...
+]);
+```
+
+**Note:**
+- You can only update the `title`, `quantity`, `price`, `taxable`, `options` and `extra_info` attributes. Whenever you update cart item's info, the hash of cart item can be changed.
+- If you update one of the `price` and `options` attributes, the `hash` attribute will change.
+
+### Check for the existence of an item in the cart
+Syntax:
+
+```php
+/**
+ * Determines if the item exists in the cart
+ *
+ * @param  string $itemHash The unique identifier of the item
+ *
+ * @return boolean
+ */
+Cart::hasItem($itemHash);
+```
+
+### Get the specified cart item
+Syntax:
+
+```php
+/**
+ * Retrieve an item in the cart
+ *
+ * @param  string $itemHash The unique identifier of the item
+ *
+ * @return Jackiedo\Cart\Item
+ */
+Cart::getItem($itemHash);
+```
+
+### Get some specific cart items
+#### Get all items in the cart
+Syntax:
+
+```php
+/**
+ * Get items in the cart using a set of hashes
+ *
+ * @return array
+ */
+Cart::getItems();
+```
+
+Example:
+
+```php
+// Get all items
+$items = Cart::name('shopping')->getItems();
+
+// Loop over all items and get item options
+foreach ($items as $hash => $item) {
+    print_r('<pre>');
+    var_dump($item->getOptions());
+    print_r('</pre>');
+}
+```
+
+#### Get some items using a set of hashes
+Syntax:
+
+```php
+/**
+ * Get items in the cart using a set of hashes
+ *
+ * @param  array $aSetOfHashes The hash codes of the items need to get
+ *
+ * @return array
+ */
+Cart::getItems(array $aSetOfHashes);
+```
+
+Example:
+
+```php
+$matchedItems = Cart::name('shopping')->getItems([
+    'item_f463238b660cac7006f7d775350e8360',
+    'item_sf7897jkhdwGbsfg67456cfgc7006f7d'
+]);
+```
+
+#### Get some items using a filter
+Syntax:
+
+```php
+/**
+ * Get items in the cart using a set of hashes
+ *
+ * @param  mixed   $filter    A closure or an array with item's attributes
+ * @param  boolean $complyAll Indicates that the results returned must satisfy
+ *                            all the conditions of the filter at the same time
+ *                            or that only parts of the filter.
+ *
+ * @return array
+ */
+Cart::getItems($filter, $complyAll = true);
+```
+
+**Note:** The `$complyAll` parameter used to indicates that the results returned must satisfy all the conditions of the filter at the same time or that only parts of the filter.
+
+Example:
+
+```php
+// Get all cart items that have color is red
+$items = Cart::name('shopping')->getItems([
+    'options' => [
+        'color' => 'red'
+    ]
+]);
+
+// Get all cart items that have title is [Polo T-shirt for men] AND size is [L]
+$items = Cart::name('shopping')->getItems([
+    'title'   => 'Polo T-shirt for men',
+    'options' => [
+        'size' => 'L'
+    ]
+]);
+
+// Get all cart items that have id is [10], OR size is [M]
+$items = Cart::name('shopping')->getItems([
+    'id'      => 10,
+    'options' => [
+        'size' => 'M'
+    ]
+], false);
+
+// Get all cart items that have the quantity attribute greater then or equal to 10
+$items = Cart::name('shopping')->getItems(function($item) {
+    return $item->getQuantity() >= 10;
+});
+```
+
+### Remove the specific cart item
+Syntax:
+
+```php
+/**
+ * Remove an item from the cart
+ *
+ * @param  string  $itemHash  The unique identifier of the item
+ * @param  boolean $withEvent Enable firing the event
+ *
+ * @return Jackiedo\Cart\Cart
+ */
+Cart::removeItem($itemHash, $withEvent = true);
+```
+
+### Remove all cart items
+Syntax:
+
+```php
+/**
+ * Delete all items in the items container
+ *
+ * @param  boolean $withEvent Enable firing the event
+ *
+ * @return Jackiedo\Cart\Cart
+ */
+Cart::clearItems($withEvent = true);
+```
+
+### Count the number of items in the cart
+Syntax:
+
+```php
+/**
+ * Count the number of items in the cart that match the given filter
+ *
+ * @param  mixed   $filter    Search filter
+ * @param  boolean $complyAll Indicates that the results returned must satisfy
+ *                            all the conditions of the filter at the same time
+ *                            or that only parts of the filter.
+ *
+ * @return integer
+ */
+Cart::countItems($filter = null, $complyAll = true);
+```
+
+**Note:** The `$filter` and `$complyAll` parameters are used in the same way as the `getItems()` method.
+
+### Sum the quantities of items in the cart
+Syntax:
+
+```php
+/**
+ * Sum the quantities of all items in the cart that match the given filter
+ *
+ * @param  mixed   $filter    Search filter
+ * @param  boolean $complyAll Indicates that the results returned must satisfy
+ *                            all the conditions of the filter at the same time
+ *                            or that only parts of the filter.
+ *
+ * @return integer
+ */
+Cart::sumItemsQuantity($filter = null, $complyAll = true);
+```
+
+**Note:** The `$filter` and `$complyAll` parameters are used in the same way as the `getItems()` method.
+
+### Get the total amount of the cart
+Syntax:
+
+```php
+/**
+ * Get the total amount of the current cart.
+ *
+ * @return float
+ */
+Cart::getTotal();
+```
+
+### Get details information of cart as a Laravel Collection
+Syntax:
+
+```php
+/**
+ * Get all information of cart as a collection
+ *
+ * @return Jackiedo\Cart\Details
+ */
+Cart::getDetails();
 ```
