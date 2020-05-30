@@ -284,10 +284,20 @@ $productItem  = $shoppingCart->addItem([
     'quantity' => 2,
     'price'    => 100,
     'options' => [
-        'size'  => 'XL',
-        'color' => 'Red'
+        'size' => [
+            'label' => 'XL',
+            'value' => 'XL'
+        ],
+        'color' => [
+            'label' => 'Red',
+            'value' => '#f00'
+        ]
     ],
-    ...
+    'extra_info' => [
+        'date_time' => [
+            'added_at' => time(),
+        ]
+    ]
 ]);
 
 $recentArticle  = $recentlyViewed->addItem([
@@ -301,51 +311,63 @@ $recentArticle  = $recentlyViewed->addItem([
 You can pass the `addItem()` method an array of the following keys:
 
 * `id`:
+    - Description: Raw id of the item, such as information from the id field in the database.
     - Type: string | int
     - Required: true
     - Default: null
-    - Description: Raw id of the item, such as information from the id field in the database.
 * `title`:
+    - Description: The name of the item.
     - Type: string
     - Required: true
     - Default: null
-    - Description: The name of the item.
 * `quantity`:
+    - Description: Number of items to add to the cart.
     - Type: int
     - Required: false
     - Default: 1
-    - Description: Number of items to add to the cart.
 * `price`:
+    - Description: The price of the item.
     - Type: float
     - Required: false
     - Default: 0
-    - Description: The price of the item.
 * `options`:
+    - Description: Optional item information, such as size, color...
     - Type: array
     - Required: false
     - Default: []
-    - Description: Optional item information, such as size, color...
 * `taxable`:
+    - Description: Specifies whether this item is taxable or not (will be explained later in advanced usage).
     - Type: boolean
     - Required: false
     - Default: true
-    - Description: Specifies whether this item is taxable or not (will be explained later in advanced usage).
 * `extra_info`:
+    - Description: Store other extended information.
     - Type: array
     - Required: false
     - Default: []
-    - Description: Store other extended information.
 
 **The attributes of added item:**
 
 Result of the `addItem()` method is an object. It contains the attributes that you passed into the `addItem()` method and has some other special attributes:
 
-* (string) `hash`: The unique identifier of item in the cart
-* (float) `total_price`: The total price, calculated by the product of `quantity` and price `attributes`.
-* (int) `actions_count`: The number of applied actions for this item (will be explained later).
-* (float) `actions_amount`: The Amount of applied actions (will be explained later).
-* (float) `subtotal`: The subtotal, calculated by the sum of `total_price` and `actions_amount` attrbutes.
-* (float) `taxable_amount`: The amount will be taxable (will be explained later).
+* `hash`:
+    - Description: The unique identifier of item in the cart.
+    - Type: string
+* `total_price`:
+    - Description: The total price of item, calculated by the product of `quantity` and price `attributes`.
+    - Type: float
+* `actions_count`:
+    - Description: The number of applied actions for this item (will be explained later in advanced usage).
+    - Type: int
+* `actions_amount`:
+    - Description: The amount of applied actions (will be explained later in advanced usage).
+    - Type: float
+* `subtotal`:
+    - Description: The subtotal amount of item, calculated by the sum of `total_price` and `actions_amount` attrbutes.
+    - Type: float
+* `taxable_amount`:
+    - Description: The amount will be taxable (will be explained later in advanced usage).
+    - Type: float
 
 The attributes of an added item can be accessed using the `get()` method with the following syntax:
 
@@ -372,7 +394,7 @@ $quantity  = $cartItem->get('quantity');
 $extraInfo = $cartItem->get('extra_info');
 ```
 
-The attributes of an added item can also be accessed using a corresponding getter (with the get prefix and attribute name in camel case) with the following syntax:
+The attributes of an added item can also be accessed using a corresponding getter (called by the get prefix and attribute name in camel case) with the following syntax:
 
 ```php
 /**
@@ -398,11 +420,24 @@ $extraInfo = $cartItem->getExtraInfo();
 
 The added item has a few helpful methods:
 
-* `getDetails()`: Retrieve all information of added item as a Laravel Collection.
-* `getCart()`: Retrieve the cart that this item belongs to.
-* `getExtraInfo($information)`: Get value of one or some extended informations of this item using "dot" notation like as the Arr::get() helper of Laravel.
-* `getOptions($options)`: Get value of one or some options of this item using "dot" notation like as the Arr::get() helper of Laravel.
-* `getOriginal($attribute)`: Get the original attribute value of this item.
+* `getDetails($withActions = true)`:
+    - Description: Retrieve all details information of added item.
+    - Return: Laravel collection
+* `getCart()`:
+    - Description: Retrieve the cart that this item belongs to.
+    - Return: object (Jackiedo\Cart\Cart)
+* `getExtraInfo($information = null)`:
+    - Description: Get value of one or some extended informations of this item using "dot" notation like as the Arr::get() helper of Laravel.
+    - Return: mixed
+    - Example: `$cartItem->getExtraInfo('date_time.added_at')`
+* `getOptions($options = null)`:
+    - Description: Get value of one or some options of this item using "dot" notation like as the Arr::get() helper of Laravel.
+    - Return: mixed
+    - Example: `$cartItem->getOptions('size.label')`
+* `getOriginal($attribute = null)`:
+    - Description: Get the original attribute value of this item.
+    - Return: mixed
+    - Example: `$cartItem->getOriginal('price')`
 
 **Note:** The `hash` attribute is used to identify the different items in the cart. This information is made up of the id, price, and options attributes. This means that you can add the same item with same id, but with different prices or options attributes.
 
