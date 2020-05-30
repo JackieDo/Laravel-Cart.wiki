@@ -1,4 +1,4 @@
-### Usage overview
+### Overview
 ---
 1. **[Basic usage](#basic-usage)**
     - [The Cart facade](#the-cart-facade)
