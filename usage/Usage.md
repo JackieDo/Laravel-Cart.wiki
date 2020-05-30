@@ -300,13 +300,41 @@ $recentArticle  = $recentlyViewed->addItem([
 
 You can pass the `addItem()` method an array of the following keys:
 
-* (required string|int) `id`: Raw id of the item, such as information from the id field in the database.
-* (required string) `title`: The name of the item.
-* (int) `quantity`: Number of items to add to the cart. Default: `1`.
-* (float) `price`: The price of the item. Default: `0`.
-* (array) `options`: Optional item information, such as size, color... Default: `[]`.
-* (boolean) `taxable`: Determines whether this item is taxable (will be explained later). Default: `true`.
-* (array) `extra_info`: Other extended information. Default: `[]`.
+* `id`:
+    - Type: string | int
+    - Required: true
+    - Default: null
+    - Description: Raw id of the item, such as information from the id field in the database.
+* `title`:
+    - Type: string
+    - Required: true
+    - Default: null
+    - Description: The name of the item.
+* `quantity`:
+    - Type: int
+    - Required: false
+    - Default: 1
+    - Description: Number of items to add to the cart.
+* `price`:
+    - Type: float
+    - Required: false
+    - Default: 0
+    - Description: The price of the item.
+* `options`:
+    - Type: array
+    - Required: false
+    - Default: []
+    - Description: Optional item information, such as size, color...
+* `taxable`:
+    - Type: boolean
+    - Required: false
+    - Default: true
+    - Description: Specifies whether this item is taxable or not (will be explained later in advanced usage).
+* `extra_info`:
+    - Type: array
+    - Required: false
+    - Default: []
+    - Description: Store other extended information.
 
 **The attributes of added item:**
 
