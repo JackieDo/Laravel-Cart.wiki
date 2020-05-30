@@ -472,7 +472,8 @@ $item2 = $cart->addItem([
 ]);
 
 // Compare item hash
-return $item1->getHash() === $item2->getHash() ? 'True' : 'False' // False, Because they have different prices and options
+// Will return False, because they have different prices and options
+return $item1->getHash() === $item2->getHash() ? 'True' : 'False'
 ```
 
 ### Update the specific cart item
@@ -500,7 +501,10 @@ $item = $cart->addItem([
 ]);
 
 $updatedItem = $cart->updateItem($item->getHash(), [
-    ...
+    'title'      => 'New title',
+    'extra_info' => [
+        'date_time.updated_at' => time()
+    ]
 ]);
 ```
 
