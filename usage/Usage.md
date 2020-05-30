@@ -297,6 +297,7 @@ $recentArticle  = $recentlyViewed->addItem([
 ```
 
 **The available input attributes of the addItem() method:**
+
 You can pass the `addItem()` method an array of the following keys:
 
 * (required string|int) `id`: Raw id of the item, such as information from the id field in the database.
@@ -308,6 +309,7 @@ You can pass the `addItem()` method an array of the following keys:
 * (array) `extra_info`: Other extended information. Default: `[]`.
 
 **The attributes of added item:**
+
 Result of the `addItem()` method is an object. It contains the attributes that you passed into the `addItem()` method and has some other special attributes:
 
 * (string) `hash`: The unique identifier of item in the cart
@@ -365,6 +367,7 @@ $extraInfo = $cartItem->getExtraInfo();
 ```
 
 **Some methods of added item:**
+
 The added item has a few helpful methods:
 
 * `getDetails()`: Retrieve all information of added item as a Laravel Collection.
