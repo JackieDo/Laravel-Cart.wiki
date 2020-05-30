@@ -9,7 +9,7 @@ Currently, the Laravel Cart has three branches that are compatible with the foll
 | ---------------------------------------------------------- | ------------ | ---------------- |
 | [v1.0](https://github.com/JackieDo/Laravel-Cart/tree/v1.0) | 1.*          | 4.x              |
 | [v2.0](https://github.com/JackieDo/Laravel-Cart/tree/v2.0) | 2.*          | 5.x              |
-| [v3.0](https://github.com/JackieDo/Laravel-Cart/tree/v3.0) | 3.*          | 6.x or above     |
+| [v3.0](https://github.com/JackieDo/Laravel-Cart/tree/v3.0) | 3.*          | 5.x or above     |
 
 ## Important note (*)
 Version 3.0 has a different structure and working method from previous versions. Therefore, if you have used previous versions and do not want to change or want to learn new ways of working, I recommend that you do not install this version. Staying with the old version, it doesn't give you any new features, but gives you safety.
