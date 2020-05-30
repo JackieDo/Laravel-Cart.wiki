@@ -17,7 +17,7 @@ class YourClass
 }
 ```
 
-### Dependency injection
+### Using dependency injection
 Sine version 2.x of this package, it's possibly to use dependency injection to inject an instance of the Cart class into your controller or other class. In version 3.x, this feature is the same.
 
 Example:
@@ -686,7 +686,49 @@ Syntax:
 /**
  * Get all information of cart as a collection
  *
+ * @param  boolean $withItems   Include details of added items in the result
+ * @param  boolean $withActions Include details of applied actions in the result
+ * @param  boolean $withTaxes   Include details of applied taxes in the result
+ *
  * @return Jackiedo\Cart\Details
  */
-Cart::getDetails();
+Cart::getDetails($withItems = true, $withActions = true, $withTaxes = true);
+```
+
+This method allows you to have a complete overview of the information of the cart. Since this method returns a Laravel Collection, it is really useful for sending asynchronous data (such as working with ajax ...), because you can easily convert it into a JSON format.
+
+In addition, when you return the result of this method in the Laravel Controller, it is also automatically converted into JSON. Therefore, if your browser has a built-in extension for JSON parsing, you can quickly capture the details of the cart.
+
+Example:
+
+```php
+<?php namespace App\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests;
+use App\Product;
+use Illuminate\Http\Request;
+use Jackiedo\Cart\Cart;
+
+class TestCartController extends Controller {
+
+    protected $cart;
+
+    public function __construct(Cart $cart)
+    {
+        $this->cart = $cart->name('shopping');
+    }
+
+    public function addItemUsingAjax($productId)
+    {
+        ...
+        $cartItem = $this->cart->addItem([
+            ...
+        ]);
+        ...
+
+        return $this->cart->getDetails()->toJson();
+    }
+}
+
 ```

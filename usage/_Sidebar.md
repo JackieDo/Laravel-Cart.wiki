@@ -1,7 +1,7 @@
 # Overview
 ### [Basic usage](#basic-usage)
 - [The Cart facade](#the-cart-facade)
-- [Dependency injection](#dependency-injection)
+- [Using dependency injection](#using-dependency-injection)
 - [Name of the carts](#name-of-the-carts)
 - [The cart instances](#the-cart-instances)
 - [Use cart for commercial purposes or not](#use-cart-for-commercial-purposes-or-not)
