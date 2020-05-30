@@ -269,7 +269,7 @@ Syntax:
  *
  * @return Jackiedo\Cart\Item|null
  */
-Cart::addItem(array $attributes = [], $withEvent = true)
+Cart::addItem(array $attributes = [])
 ```
 
 Example:
@@ -283,6 +283,10 @@ $productItem  = $shoppingCart->addItem([
     'title'    => 'Polo T-shirt for men',
     'quantity' => 2,
     'price'    => 100,
+    'options' => [
+        'size'  => 'XL',
+        'color' => 'Red'
+    ],
     ...
 ]);
 
@@ -292,11 +296,115 @@ $recentArticle  = $recentlyViewed->addItem([
 ]);
 ```
 
-Available attributes of one item:
-* (string|int) `id`: Raw id of the item, such as information from the id field in the database.
-* (string) `title`: The name of the item.
-* (int) `quantity`: Number of items to add to the cart.
-* (float) `price`: The price of the item.
-* (array) `options`: Optional item information, such as size, color...
-* (boolean) `taxable`: Determines whether this item is taxable.
-* (array) `extra_info`: Other extended information.
+**The available input attributes of the addItem() method:**
+You can pass the `addItem()` method an array of the following keys:
+
+* (required string|int) `id`: Raw id of the item, such as information from the id field in the database.
+* (required string) `title`: The name of the item.
+* (int) `quantity`: Number of items to add to the cart. Default: `1`.
+* (float) `price`: The price of the item. Default: `0`.
+* (array) `options`: Optional item information, such as size, color... Default: `[]`.
+* (boolean) `taxable`: Determines whether this item is taxable (will be explained later). Default: `true`.
+* (array) `extra_info`: Other extended information. Default: `[]`.
+
+**The attributes of added item:**
+Result of the `addItem()` method is an object. It contains the attributes that you passed into the `addItem()` method and has some other special attributes:
+
+* (string) `hash`: The unique identifier of item in the cart
+* (float) `total_price`: The total price, calculated by the product of `quantity` and price `attributes`.
+* (int) `actions_count`: The number of applied actions for this item (will be explained later).
+* (float) `actions_amount`: The Amount of applied actions (will be explained later).
+* (float) `subtotal`: The subtotal, calculated by the sum of `total_price` and `actions_amount` attrbutes.
+* (float) `taxable_amount`: The amount will be taxable (will be explained later).
+
+The attributes of an added item can be accessed using the `get()` method with the following syntax:
+
+```php
+/**
+ * Get value of attribute
+ *
+ * @param  string $attribute The attribute
+ * @param  mixed  $default   The return value if attribute does not exist
+ *
+ * @return mixed
+ */
+Cart::get($attribute, $default = null);
+```
+
+Example:
+
+```php
+$cartItem = Cart::addItem([...]);
+
+$hashCode  = $cartItem->get('hash');
+$title     = $cartItem->get('title');
+$quantity  = $cartItem->get('quantity');
+$extraInfo = $cartItem->get('extra_info');
+```
+
+The attributes of an added item can also be accessed using a corresponding getter (with the get prefix and attribute name in camel case) with the following syntax:
+
+```php
+/**
+ * Get value of attribute
+ *
+ * @return mixed
+ */
+Cart::getAttributeNameInCamelCase();
+```
+
+Example:
+
+```php
+$cartItem = Cart::addItem([...]);
+
+$hashCode  = $cartItem->getHash();
+$title     = $cartItem->getTitle();
+$quantity  = $cartItem->getQuantity();
+$extraInfo = $cartItem->getExtraInfo();
+```
+
+**Some methods of added item:**
+The added item has a few helpful methods:
+
+* `getDetails()`: Retrieve all information of added item as a Laravel Collection.
+* `getCart()`: Retrieve the cart that this item belongs to.
+* `getExtraInfo($information)`: Get value of one or some extended informations of this item using "dot" notation like as the Arr::get() helper of Laravel.
+* `getOptions($options)`: Get value of one or some options of this item using "dot" notation like as the Arr::get() helper of Laravel.
+* `getOriginal($attribute)`: Get the original attribute value of this item.
+
+**Note:** The `hash` attribute is used to identify the different items in the cart. This information is made up of the id, price, and options attributes. This means that you can add the same item with same id, but with different prices or options attributes.
+
+Example:
+
+```php
+$cart = Cart::name('shopping');
+
+// If customer buys a product with quantity of 10 pieces
+$item1 = $cart->addItem([
+    'id'       => 1,
+    'title'    => 'Example product 1',
+    'quantity' => 10,
+    'price'    => 100,
+    'options'  => [
+        'size' => 'XL',
+    ]
+]);
+
+// Then we bonus one more with a different size
+$item2 = $cart->addItem([
+    'id'       => 1,
+    'title'    => 'Example title 1',
+    'quantity' => 1,
+    'price'    => 0,
+    'options'  => [
+        'size' => 'M'
+    ],
+    'extra_info' => [
+        'description' => 'This is a gift'
+    ]
+]);
+
+// Compare item hash
+return $item1->getHash() === $item2->getHash() ? 'True' : 'False' // False, Because they have different prices and options
+```
