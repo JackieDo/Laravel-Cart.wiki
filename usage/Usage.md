@@ -100,8 +100,20 @@ class TestCartController extends Controller {
 
 ```
 
-### Name your carts
-Laravel Cart supports working with multiple carts. This is useful for using different carts for different management purposes, such as shopping cart, recently viewed, compared items... So, to be able to distinguish between the shopping carts, use the `name($cartName)` method to specify the shopping carts you need to work with.
+### Name of the cart
+#### Identify cart to work by name
+Laravel Cart supports working with multiple carts. This is useful for using different carts for different management purposes, such as shopping cart, recently viewed, compared items... So, to be able to distinguish between the shopping carts, use the following syntax to specify the cart you need to work with:
+
+```php
+    /**
+     * Select a cart to work with
+     *
+     * @param  string|null $name The cart name
+     *
+     * @return Jackiedo\Cart\Cart
+     */
+    $cart = Cart::name($cartName);
+```
 
 Example:
 
@@ -129,3 +141,17 @@ Cart::name('shopping')->doSomething();
 **Note:**
 - There is always a default cart name set in the configuration file (see [here](#default-cart-name)), so the first line of code you call to this package, that cart will be the cart with the name you have set up in the configuration file.
 - Always keep in mind that the current active cart is the cart with the name you last specified.
+
+#### Get the name of current cart
+Whenever you need to know the name of the current cart, you use the following syntax:
+
+```php
+    /**
+     * Get the current cart name
+     *
+     * @return string
+     */
+    $name = Cart::getName();
+```
+
+
