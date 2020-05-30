@@ -758,15 +758,17 @@ $cart->setExtraInfo('shipping.address', '123 ABCD Street, Dist DEF...')->setExtr
 
 // Or
 $cart->setExtraInfo([
-    'shipping.address'       => '123 ABCD Street, Dist DEF...',
-    'shipping.receiver_name' => 'Jackie Do'
+    'shipping.address'       => '123, Magna commodo fugiat eu consequat...',
+    'shipping.receiver_name' => 'Jackie Do',
+    'shipping.receive_hour'  => 1234567
 ]);
 
 // Or
 $cart->setExtraInfo([
     'shipping' => [
         'address'       => '123 ABCD Street, Dist DEF...',
-        'receiver_name' => 'Jackie Do'
+        'receiver_name' => 'Jackie Do',
+        'receive_hour'  => 1234567
     ]
 ]);
 ```
