@@ -309,6 +309,9 @@ Result of the `addItem()` method is an object. It contains the attributes that y
 * **`hash`**:
     - Description: The unique identifier of item in the cart.
     - Type: string
+* **`associated_class`**:
+    - Description: The class name of associated model (will be explained later in advanced usage).
+    - Type: string
 * **`total_price`**:
     - Description: The total price of item, calculated by the product of `quantity` and price `attributes`.
     - Type: float
@@ -377,7 +380,7 @@ The added item has a few helpful methods:
 
 * **`getDetails($withActions = true)`**:
     - Description: Retrieve all details information of added item as Laravel Collection.
-    - Return: object (Jackiedo\Cart\Details extends Illuminate\Support\Collection)
+    - Return: object (Jackiedo\Cart\Details)
 * **`getCart()`**:
     - Description: Retrieve the cart that this item belongs to.
     - Return: object (Jackiedo\Cart\Cart)
@@ -394,42 +397,9 @@ The added item has a few helpful methods:
     - Return: mixed
     - Example: `$cartItem->getOriginal('price')`
 
-**Note:** The `hash` attribute is used to identify the different items in the cart. This information is made up of the id, price, and options attributes. This means that you can add the same item with same id, but with different prices or options attributes.
-
-Example:
-
-```php
-$cart = Cart::name('shopping');
-
-// If customer buys a product with quantity of 10 pieces
-$item1 = $cart->addItem([
-    'id'       => 1,
-    'title'    => 'Example product 1',
-    'quantity' => 10,
-    'price'    => 100,
-    'options'  => [
-        'size' => 'XL',
-    ]
-]);
-
-// Then we bonus one more with a different size
-$item2 = $cart->addItem([
-    'id'       => 1,
-    'title'    => 'Example title 1',
-    'quantity' => 1,
-    'price'    => 0,
-    'options'  => [
-        'size' => 'M'
-    ],
-    'extra_info' => [
-        'description' => 'This is a gift'
-    ]
-]);
-
-// Compare item hash
-// Will return False, because they have different prices and options
-return $item1->getHash() === $item2->getHash() ? 'True' : 'False'
-```
+**Note:**
+- The `hash` attribute is used to identify the different items in the cart. This information is made up of the id, price, and options attributes. This means that you can add the same item with same id, but with different prices or options attributes.
+- The result of the `getDetails()` method is a Laravel Collection. It always has the `hash`, `associated_class`, `id`, `title`, `extra_info` keys. And if the cart is a commercial cart, this Collection will has the keys `quantity`, `price`, `taxable`, `total_price`, `actions_count`, `actions_amount`, `subtotal`, `options`, `applied_actions` as well as as the cart's attributes.
 
 ## Update the specific cart item
 Syntax:
@@ -728,6 +698,68 @@ class TestCartController extends Controller {
 }
 
 ```
+
+**Note:**
+- This Collection always has the following keys:
+    + **`type`**:
+        * Description: The type of this collection
+        * Type: string
+    + **`name`**:
+        * Description: The name of the cart
+        * Type: string
+    + **`commercial_cart`**:
+        * Description: Indicates whether this cart is a commercial cart
+        * Type: boolean
+    + **`enabled_builtin_tax`**:
+        * Description: Indicates whether this cart use built-in tax system
+        * Type: boolean
+    + **`items_count`**:
+        * Description: The number of added items in the cart
+        * Type: int
+    + **`quantities_sum`**:
+        * Desciption: The sum quantities of all added items
+        * Type: int
+    + **`items`**:
+        * Description: All added items
+        * Type: array
+    + **`extra_info`**:
+        * Description: The extended information of the cart
+        * Type: array
+- If the built-in tax system of the cart is enabled, this Collection will has more another keys:
+    + **`subtotal`**:
+        * Description: The subtotal amount of the cart, calculated by the sum of `items_subtotal` and `actions_amount` keys
+        * Type: float
+    + **`taxes_count`**:
+        * Description: The number of applied taxes to the cart
+        * Type: int
+    + **`taxable_amount`**:
+        * Description: The amount will be taxable of the cart
+        * Type: float
+    + **`tax_rate`**:
+        * Description: The sum tax rates of all applied taxes
+        * Type: float
+    + **`tax_amount`**:
+        * Description: The tax amount of the cart, calculated based on `tax_rate` and `taxable_amount` keys
+        * Type: float
+    + **`applied_taxes`**:
+        * Description: All apllied taxes
+        * Type: array
+- If the cart is a commercial cart, this Collection will has the following keys as well:
+    + **`items_subtotal`**:
+        * Description: The sum subtotals of all added items in the cart
+        * Type: float
+    + **`actions_count`**:
+        * Description: The number of applied actions to the cart
+        * Type: int
+    + **`action_amount`**:
+        * Description: The calculated amount of applied actions
+        * Type: float
+    + **`total`**:
+        * Description: The final total amount of the cart, calculated as the sum of all amounts
+        * Type: float
+    + **`applied_actions`**:
+        * Description: All applied actions to the cart
+        * Type: array
 
 ## Set the extended information for the cart
 Syntax:
