@@ -1,7 +1,7 @@
-### Grouping of the carts
+## Grouping of the carts
 Imagine, one day, you need to build an online E-commerce Exchange platform with many stores. Each stall needs a separate shopping cart. So how do you group the shopping carts into a group, separate from the cart of recently viewed articles, to browse all the carts in the group when needed? This feature was born to solve that problem.
 
-#### Name of the groups
+### Name of the groups
 This issue will be easily solved with the `name($name)` method of the cart instance. Just pass the `$name` parameter with a group name in front of the shopping cart name, separated by a dot. Example:
 
 ```php
@@ -19,7 +19,7 @@ So you have 4 cart and the `shop_1`,` shop_2` and `shop_3` carts have been group
 - You cannot use the `extra_info` keyword to set a name for the group.
 - You can create a group with multi levels. Example: `shopping.shop.id_shop_1`, `shopping.shop.id_shop_2`... As such, you will have the `shop` group put under the` shopping` group.
 
-#### Check if the current cart has been grouped
+### Check if the current cart has been grouped
 Syntax:
 
 ```php
@@ -31,7 +31,7 @@ Syntax:
 Cart::hasBeenGrouped();
 ```
 
-#### Get the group name of any cart
+### Get the group name of any cart
 Syntax:
 
 ```php
@@ -43,7 +43,7 @@ Syntax:
 Cart::getGroupName();
 ```
 
-#### Check if the cart belongs to a specific group
+### Check if the cart belongs to a specific group
 Syntax:
 
 ```php
@@ -57,7 +57,7 @@ Syntax:
 Cart::isInGroup($groupName);
 ```
 
-#### Get details information of the group as Laravel Collection
+### Get details information of the group as Laravel Collection
 Syntax:
 
 ```php
@@ -75,7 +75,7 @@ Syntax:
 Cart::getGroupDetails($groupName = null, $withCartsHaveNoItems = false, $withItems = true, $withActions = true, $withTaxes = true);
 ```
 
-#### Set the extended information for the group
+### Set the extended information for the group
 Syntax:
 
 ```php
@@ -92,7 +92,7 @@ Syntax:
 Cart::setGroupExtraInfo($groupName, $information, $value = null);
 ```
 
-#### Get the extended information of the group
+### Get the extended information of the group
 Syntax:
 
 ```php
@@ -109,7 +109,7 @@ Syntax:
 Cart::getGroupExtraInfo($groupName, $information = null, $default = null);
 ```
 
-#### Remove the extended information of the group
+### Remove the extended information of the group
 Syntax:
 
 ```php
@@ -123,4 +123,39 @@ Syntax:
  * @return $this
  */
 Cart::removeGroupExtraInfo($groupName, $information = null);
+```
+
+## Working with Details Collection
+You need to know that result of the `getDetails()` method is an instance of the `Jackiedo\Cart\Details` class and entended from Laravel Collection, so all methods you can call on a Laravel Collection are also available on it.
+
+Example:
+
+```php
+$groupByTitle = Cart::name('shopping')->getDetails()->get('items')->groupBy('title');
+
+return $groupByTitle;
+```
+
+**Note:**
+- The values in this Collection are cloned from the real instance. Therefore, any direct changes to them do not change the information contained in the cart. To change the values ​​in the cart, you must use the methods provided.
+- Each key in this Collection can accessed by the `get()` method, but with some enhancements to the `Details` class, you can more easily access entity attributes in a more succinct way.
+
+Example:
+
+```php
+// Original way
+$size = $cartDetails->get('items')->get('item_12324nsadsr96hjasdf7858')->get('options')->get('size');
+
+// Succinct way
+$cartDetails->items->item_12324nsadsr96hjasdf7858->options->size;
+```
+
+Or with another example:
+
+```php
+// Original way
+$groupByTitle = Cart::name('shopping')->getDetails()->get('items')->groupBy('title');
+
+// Succinct way
+$groupByTitle = Cart::name('shopping')->getDetails()->items->groupBy('title');
 ```
