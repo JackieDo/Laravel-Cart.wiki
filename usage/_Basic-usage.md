@@ -306,22 +306,22 @@ You can pass the `addItem()` method an array of the following keys:
 ### The attributes of added item
 Result of the `addItem()` method is an object. It contains the attributes that you passed into the `addItem()` method and has some other special attributes:
 
-* `hash`:
+* **`hash`**:
     - Description: The unique identifier of item in the cart.
     - Type: string
-* `total_price`:
+* **`total_price`**:
     - Description: The total price of item, calculated by the product of `quantity` and price `attributes`.
     - Type: float
-* `actions_count`:
+* **`actions_count`**:
     - Description: The number of applied actions for this item (will be explained later in advanced usage).
     - Type: int
-* `actions_amount`:
+* **`actions_amount`**:
     - Description: The amount of applied actions (will be explained later in advanced usage).
     - Type: float
-* `subtotal`:
+* **`subtotal`**:
     - Description: The subtotal amount of item, calculated by the sum of `total_price` and `actions_amount` attrbutes.
     - Type: float
-* `taxable_amount`:
+* **`taxable_amount`**:
     - Description: The amount will be taxable (will be explained later in advanced usage).
     - Type: float
 
@@ -375,21 +375,21 @@ $extraInfo = $cartItem->getExtraInfo();
 ### Some methods of added item
 The added item has a few helpful methods:
 
-* `getDetails($withActions = true)`:
+* **`getDetails($withActions = true)`**:
     - Description: Retrieve all details information of added item as Laravel Collection.
     - Return: object (Jackiedo\Cart\Details extends Illuminate\Support\Collection)
-* `getCart()`:
+* **`getCart()`**:
     - Description: Retrieve the cart that this item belongs to.
     - Return: object (Jackiedo\Cart\Cart)
-* `getExtraInfo($information = null)`:
+* **`getExtraInfo($information = null)`**:
     - Description: Get value of one or some extended informations of this item using "dot" notation like as the Arr::get() helper of Laravel.
     - Return: mixed
     - Example: `$cartItem->getExtraInfo('date_time.added_at')`
-* `getOptions($options = null)`:
+* **`getOptions($options = null)`**:
     - Description: Get value of one or some options of this item using "dot" notation like as the Arr::get() helper of Laravel.
     - Return: mixed
     - Example: `$cartItem->getOptions('size.label')`
-* `getOriginal($attribute = null)`:
+* **`getOriginal($attribute = null)`**:
     - Description: Get the original attribute value of this item.
     - Return: mixed
     - Example: `$cartItem->getOriginal('price')`
