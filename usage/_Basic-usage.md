@@ -1,7 +1,7 @@
 ## The Cart facade
 Laravel Cart has a facade with name is `Jackiedo\Cart\Facades\Cart`. You can do any cart operation through this facade:
 
-Example:
+**Example:**
 
 ```php
 <?php namespace YourNamespace;
@@ -19,7 +19,7 @@ class YourClass
 ## Using dependency injection
 Sine version 2.x of this package, it's possibly to use dependency injection to inject an instance of the Cart class into your controller or other class. In version 3.x, this feature is the same.
 
-Example:
+**Example:**
 
 ```php
 <?php namespace App\Http\Controllers;
@@ -72,7 +72,7 @@ Laravel Cart supports working with multiple carts. This is useful for using diff
 $cart = Cart::name($name);
 ```
 
-Example:
+**Example:**
 
 ```php
 // Select the cart with named is `shopping` to work.
@@ -113,7 +113,7 @@ Whenever you need to know the name of the current cart, you use the following sy
 $name = Cart::getName();
 ```
 
-Example:
+**Example:**
 
 ```php
 // Select the cart with named is `shopping` to do something.
@@ -158,7 +158,7 @@ Therefore, if you want to work with different shopping carts through separate in
 $cart = Cart::newInstance($name = null);
 ```
 
-Example:
+**Example:**
 
 ```php
 $cart1 = Cart::name('shopping');
@@ -199,7 +199,7 @@ You can also set this status in your code with the following syntax:
 Cart::useForCommercial($status = true);
 ```
 
-Example:
+**Example:**
 
 ```php
 $shoppingCart = Cart::newInstance('shopping')->useForCommercial();
@@ -230,7 +230,7 @@ Adding an item to the cart is really simple, you just use the `addItem()` method
 Cart::addItem(array $attributes = [], $withEvent = true)
 ```
 
-Example:
+**Example:**
 
 ```php
 $shoppingCart   = Cart::name('shopping');
@@ -342,7 +342,7 @@ The attributes of an added item can be accessed using the `get()` method with th
 Cart::get($attribute, $default = null);
 ```
 
-Example:
+**Example:**
 
 ```php
 $cartItem = Cart::addItem([...]);
@@ -364,7 +364,7 @@ The attributes of an added item can also be accessed using a corresponding gette
 Cart::getAttributeNameInCamelCase();
 ```
 
-Example:
+**Example:**
 
 ```php
 $cartItem = Cart::addItem([...]);
@@ -417,7 +417,7 @@ The added item has a few helpful methods:
 Cart::updateItem($itemHash, $attributes = [], $withEvent = true);
 ```
 
-Example:
+**Example:**
 
 ```php
 $cart = Cart::name('shopping');
@@ -478,7 +478,7 @@ Cart::getItem($itemHash);
 Cart::getItems();
 ```
 
-Example:
+**Example:**
 
 ```php
 // Get all items
@@ -506,7 +506,7 @@ foreach ($items as $hash => $item) {
 Cart::getItems(array $aSetOfHashes);
 ```
 
-Example:
+**Example:**
 
 ```php
 $matchedItems = Cart::name('shopping')->getItems([
@@ -534,7 +534,7 @@ Cart::getItems($filter, $complyAll = true);
 
 **Note:** The `$complyAll` parameter used to indicates that the results returned must satisfy all the conditions of the filter at the same time or that only parts of the filter.
 
-Example:
+**Example:**
 
 ```php
 // Get all cart items that have color is red
@@ -665,7 +665,7 @@ This method allows you to have a complete overview of the information of the car
 
 In addition, when you return the result of this method in the Laravel Controller, it is also automatically converted into JSON. Therefore, if your browser has a built-in extension for JSON parsing, you can quickly capture the details of the cart.
 
-Example:
+**Example:**
 
 ```php
 <?php namespace App\Http\Controllers;
@@ -817,7 +817,7 @@ $cart->setExtraInfo([
 Cart::getExtraInfo($information = null, $default = null);
 ```
 
-Example:
+**Example:**
 
 ```php
 $shippingAddress = $cart->getExtraInfo('shipping.address');
@@ -844,7 +844,7 @@ $extraInfo = $cart->getExtraInfo();
 Cart::removeExtraInfo($information = null);
 ```
 
-Example:
+**Example:**
 
 ```php
 // Remove one specific information
