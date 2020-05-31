@@ -144,7 +144,10 @@ Example:
 
 ```php
 // Original way
-$size = $cartDetails->get('items')->get('item_12324nsadsr96hjasdf7858')->get('options')->get('size');
+$allItems   = $cartDetails->get('items')
+$neededItem = $allItems->get('item_12324nsadsr96hjasdf7858');
+$options    = $neededItem->get('options');
+$size       = $options->get('size');
 
 // Succinct way
 $cartDetails->items->item_12324nsadsr96hjasdf7858->options->size;
