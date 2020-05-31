@@ -6,7 +6,6 @@
 - [The cart instances](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#the-cart-instances)
 - [Use cart for commercial purposes or not](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#use-cart-for-commercial-purposes-or-not)
 - [Add an item to cart](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#add-an-item-to-cart)
-- [Get details information of the item](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#get-details-information-of-the-item)
 - [Update the specific cart item](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#update-the-specific-cart-item)
 - [Check for the existence of an item in the cart](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#check-for-the-existence-of-an-item-in-the-cart)
 - [Get the specific cart item](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#get-the-specific-cart-item)
