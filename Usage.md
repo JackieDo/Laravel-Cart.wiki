@@ -1,4 +1,4 @@
-## Usage Overview
+## Overview
 ### [Basic usage](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage)
 - [The Cart facade](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#the-cart-facade)
 - [Using dependency injection](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#using-dependency-injection)
