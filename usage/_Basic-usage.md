@@ -1,4 +1,4 @@
-### The Cart facade
+## The Cart facade
 Laravel Cart has a facade with name is `Jackiedo\Cart\Facades\Cart`. You can do any cart operation through this facade:
 
 Example:
@@ -16,7 +16,7 @@ class YourClass
 }
 ```
 
-### Using dependency injection
+## Using dependency injection
 Sine version 2.x of this package, it's possibly to use dependency injection to inject an instance of the Cart class into your controller or other class. In version 3.x, this feature is the same.
 
 Example:
@@ -55,8 +55,8 @@ class TestCartController extends Controller {
 
 ```
 
-### Name of the carts
-#### Identify cart to work by name
+## Name of the carts
+### Identify cart to work by name
 Laravel Cart supports working with multiple carts. This is useful for using different carts for different management purposes, such as shopping cart, recently viewed, compared items... So, to be able to distinguish between the shopping carts, use the following syntax to specify the cart you need to work with:
 
 Syntax:
@@ -99,7 +99,7 @@ Cart::name('shopping')->doSomething();
 - There is always a default cart name set in the configuration file (see [here](https://github.com/JackieDo/Laravel-Cart/wiki/Install-and-Config#default-cart-name)), so the first line of code you call to this package, that cart will be the cart with the name you have set up in the configuration file.
 - Always keep in mind that the current active cart is the cart with the name you last specified.
 
-#### Get the name of current cart
+### Get the name of current cart
 Whenever you need to know the name of the current cart, you use the following syntax:
 
 Syntax:
@@ -127,7 +127,7 @@ $currentCartName = Cart::getName(); // wishlist
 ...
 ```
 
-### The cart instances
+## The cart instances
 You already know how to use the `name()` method to specify cart to work with. But keep in mind, it's just switching between carts with a single cart instance. Example:
 
 ```php
@@ -184,7 +184,7 @@ return $cart2 === $cart3 ? 'True' : 'False';
 - Using the `name()` method is like having a person using two baskets in a supermarket.
 - Using the `newInstance()` method is like having two people using two baskets or even using the same baskets in the supermarket.
 
-### Use cart for commercial purposes or not
+## Use cart for commercial purposes or not
 Whenever creating a cart, it can be used for commercial purposes or not. That depends on whether the cart name is listed in the `none_commercial_carts` setting in the configuration file (see [here](https://github.com/JackieDo/Laravel-Cart/wiki/Install-and-Config#none-commercial-carts)). Non-commercial carts are the carts have no information regarding money. This means that these carts only record the existence of the added items, the information of quantity, price ... will always be 0.
 
 You can also set this status in your code with the following syntax:
@@ -213,7 +213,7 @@ $recentlyViewed->doSomething();
 - You can only set this status if the cart is empty, meaning that no items have been added, no taxes or actions have been applied.
 - To check if a cart is commercially available, simply call the `isCommercialCart()` method.
 
-### Add an item to cart
+## Add an item to cart
 Adding an item to the cart is really simple, you just use the `addItem()` method, with the following syntax:
 
 Syntax:
@@ -434,7 +434,7 @@ $item2 = $cart->addItem([
 return $item1->getHash() === $item2->getHash() ? 'True' : 'False'
 ```
 
-### Update the specific cart item
+## Update the specific cart item
 Syntax:
 
 ```php
@@ -470,7 +470,7 @@ $updatedItem = $cart->updateItem($item->getHash(), [
 - You can only update the `title`, `quantity`, `price`, `taxable`, `options` and `extra_info` attributes. Whenever you update cart item's info, the hash of cart item can be changed.
 - If you update one of the `price` and `options` attributes, the `hash` attribute will change.
 
-### Check for the existence of an item in the cart
+## Check for the existence of an item in the cart
 Syntax:
 
 ```php
@@ -484,7 +484,7 @@ Syntax:
 Cart::hasItem($itemHash);
 ```
 
-### Get the specific cart item
+## Get the specific cart item
 Syntax:
 
 ```php
@@ -498,8 +498,8 @@ Syntax:
 Cart::getItem($itemHash);
 ```
 
-### Get some specific cart items
-#### Get all items in the cart
+## Get some specific cart items
+### Get all items in the cart
 Syntax:
 
 ```php
@@ -525,7 +525,7 @@ foreach ($items as $hash => $item) {
 }
 ```
 
-#### Get some items using a set of hashes
+### Get some items using a set of hashes
 Syntax:
 
 ```php
@@ -548,7 +548,7 @@ $matchedItems = Cart::name('shopping')->getItems([
 ]);
 ```
 
-#### Get some items using a filter
+### Get some items using a filter
 Syntax:
 
 ```php
@@ -599,7 +599,7 @@ $items = Cart::name('shopping')->getItems(function($item) {
 });
 ```
 
-### Remove the specific cart item
+## Remove the specific cart item
 Syntax:
 
 ```php
@@ -614,7 +614,7 @@ Syntax:
 Cart::removeItem($itemHash, $withEvent = true);
 ```
 
-### Remove all cart items
+## Remove all cart items
 Syntax:
 
 ```php
@@ -628,7 +628,7 @@ Syntax:
 Cart::clearItems($withEvent = true);
 ```
 
-### Count the number of items in the cart
+## Count the number of items in the cart
 Syntax:
 
 ```php
@@ -647,7 +647,7 @@ Cart::countItems($filter = null, $complyAll = true);
 
 **Note:** The `$filter` and `$complyAll` parameters are used in the same way as the `getItems()` method.
 
-### Sum the quantities of items in the cart
+## Sum the quantities of items in the cart
 Syntax:
 
 ```php
@@ -666,7 +666,7 @@ Cart::sumItemsQuantity($filter = null, $complyAll = true);
 
 **Note:** The `$filter` and `$complyAll` parameters are used in the same way as the `getItems()` method.
 
-### Get the total amount of the cart
+## Get the total amount of the cart
 Syntax:
 
 ```php
@@ -678,7 +678,7 @@ Syntax:
 Cart::getTotal();
 ```
 
-### Get details information of cart as a Laravel Collection
+## Get details information of cart as a Laravel Collection
 Syntax:
 
 ```php
@@ -732,7 +732,7 @@ class TestCartController extends Controller {
 
 ```
 
-### Set the extended information for the cart
+## Set the extended information for the cart
 Syntax:
 
 ```php
@@ -772,7 +772,7 @@ $cart->setExtraInfo([
 ]);
 ```
 
-### Get the extended information of the cart
+## Get the extended information of the cart
 Syntax:
 
 ```php
@@ -800,7 +800,7 @@ $shippingInfo = $cart->getExtraInfo('shipping');
 $extraInfo = $cart->getExtraInfo();
 ```
 
-### Remove the extended information of the cart
+## Remove the extended information of the cart
 Syntax:
 
 ```php
