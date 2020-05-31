@@ -1,4 +1,4 @@
-### Grouping of carts
+### Grouping of the carts
 Imagine, one day, you need to build an online E-commerce Exchange platform with many stores. Each stall needs a separate shopping cart. So how do you group the shopping carts into a group, separate from the cart of recently viewed articles, to browse all the carts in the group when needed? This feature was born to solve that problem.
 
 #### Name of the groups
