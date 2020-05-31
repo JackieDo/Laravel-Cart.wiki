@@ -434,8 +434,8 @@ $updatedItem = $cart->updateItem($item->getHash(), [
 ```
 
 **Note:**
-- You can only update the `title`, `quantity`, `price`, `taxable`, `options` and `extra_info` attributes. Whenever you update cart item's info, the hash of cart item can be changed.
-- If you update one of the `price` and `options` attributes, the `hash` attribute will change.
+- You can only update the `title`, `quantity`, `price`, `taxable`, `options` and `extra_info` attributes.
+- If you update one of the `price` and `options` attributes, the `hash` attribute will be changed.
 
 ## Check for the existence of an item in the cart
 **Syntax:**
