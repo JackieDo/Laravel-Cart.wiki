@@ -397,9 +397,25 @@ The added item has a few helpful methods:
     - Return: mixed
     - Example: `$cartItem->getOriginal('price')`
 
-**Note:**
-- The `hash` attribute is used to identify the different items in the cart. This information is made up of the id, price, and options attributes. This means that you can add the same item with same id, but with different prices or options attributes.
-- The result of the `getDetails()` method is a Laravel Collection. It always has the `hash`, `associated_class`, `id`, `title`, `extra_info` keys. And if the cart is a commercial cart, this Collection will has the keys `quantity`, `price`, `taxable`, `total_price`, `actions_count`, `actions_amount`, `subtotal`, `options`, `applied_actions` as well as as the cart's attributes.
+**Note:** The `hash` attribute is used to identify the different items in the cart. This information is made up of the `id`, `price`, and `options` attributes. This means that you can add the same item with same `id`, but with different `prices` or `options` attributes.
+
+## Get details information of the item
+**Syntax:**
+
+```php
+/**
+ * Get details of the item as a collection
+ *
+ * @param  boolean $withActions Include details of applied actions in the result
+ *
+ * @return Jackiedo\Cart\Details
+ */
+getDetails($withActions = true);
+```
+
+The above method allows you to have a complete overview of all information of the added item. The result of this method is a Laravel Collection. All attributes of the item will be copied into the keys of this Collection. It is really useful for sending asynchronous data (such as working with ajax ...), because you can easily convert it into a JSON format.
+
+However, the number of keys in this Collection is not the same for every item, it depends on whether this item belongs to a commercial cart or not. By default, this Collection always has the `hash`, `associated_class`, `id`, `title`, `extra_info` keys. And if this item belongs to is a commercial cart, this Collection will has additional keys `quantity`, `price`, `taxable`, `total_price`, `actions_count`, `actions_amount`, `subtotal`, `options`, `applied_actions` as well as as the item's attributes.
 
 ## Update the specific cart item
 **Syntax:**
@@ -645,7 +661,7 @@ Cart::sumItemsQuantity($filter = null, $complyAll = true);
 Cart::getTotal();
 ```
 
-## Get details information of cart as a Laravel Collection
+## Get details information of the cart
 **Syntax:**
 
 ```php
@@ -661,7 +677,7 @@ Cart::getTotal();
 Cart::getDetails($withItems = true, $withActions = true, $withTaxes = true);
 ```
 
-This method allows you to have a complete overview of the information of the cart. Since this method returns a Laravel Collection, it is really useful for sending asynchronous data (such as working with ajax ...), because you can easily convert it into a JSON format.
+Like the item's `getDetails()` method, the above method allows you to have a complete overview of the information of the cart. This method returns a Laravel Collection, it is really useful for sending asynchronous data (such as working with ajax ...), because you can easily convert it into a JSON format.
 
 In addition, when you return the result of this method in the Laravel Controller, it is also automatically converted into JSON. Therefore, if your browser has a built-in extension for JSON parsing, you can quickly capture the details of the cart.
 
