@@ -59,7 +59,7 @@ class TestCartController extends Controller {
 ### Identify cart to work by name
 Laravel Cart supports working with multiple carts. This is useful for using different carts for different management purposes, such as shopping cart, recently viewed, compared items... So, to be able to distinguish between the shopping carts, use the following syntax to specify the cart you need to work with:
 
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -102,7 +102,7 @@ Cart::name('shopping')->doSomething();
 ### Get the name of current cart
 Whenever you need to know the name of the current cart, you use the following syntax:
 
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -216,7 +216,7 @@ $recentlyViewed->doSomething();
 ## Add an item to cart
 Adding an item to the cart is really simple, you just use the `addItem()` method, with the following syntax:
 
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -402,7 +402,7 @@ The added item has a few helpful methods:
 - The result of the `getDetails()` method is a Laravel Collection. It always has the `hash`, `associated_class`, `id`, `title`, `extra_info` keys. And if the cart is a commercial cart, this Collection will has the keys `quantity`, `price`, `taxable`, `total_price`, `actions_count`, `actions_amount`, `subtotal`, `options`, `applied_actions` as well as as the cart's attributes.
 
 ## Update the specific cart item
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -438,7 +438,7 @@ $updatedItem = $cart->updateItem($item->getHash(), [
 - If you update one of the `price` and `options` attributes, the `hash` attribute will change.
 
 ## Check for the existence of an item in the cart
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -452,7 +452,7 @@ Cart::hasItem($itemHash);
 ```
 
 ## Get the specific cart item
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -467,7 +467,7 @@ Cart::getItem($itemHash);
 
 ## Get some specific cart items
 ### Get all items in the cart
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -493,7 +493,7 @@ foreach ($items as $hash => $item) {
 ```
 
 ### Get some items using a set of hashes
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -516,7 +516,7 @@ $matchedItems = Cart::name('shopping')->getItems([
 ```
 
 ### Get some items using a filter
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -567,7 +567,7 @@ $items = Cart::name('shopping')->getItems(function($item) {
 ```
 
 ## Remove the specific cart item
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -582,7 +582,7 @@ Cart::removeItem($itemHash, $withEvent = true);
 ```
 
 ## Remove all cart items
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -596,7 +596,7 @@ Cart::clearItems($withEvent = true);
 ```
 
 ## Count the number of items in the cart
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -615,7 +615,7 @@ Cart::countItems($filter = null, $complyAll = true);
 **Note:** The `$filter` and `$complyAll` parameters are used in the same way as the `getItems()` method.
 
 ## Sum the quantities of items in the cart
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -634,7 +634,7 @@ Cart::sumItemsQuantity($filter = null, $complyAll = true);
 **Note:** The `$filter` and `$complyAll` parameters are used in the same way as the `getItems()` method.
 
 ## Get the total amount of the cart
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -646,7 +646,7 @@ Cart::getTotal();
 ```
 
 ## Get details information of cart as a Laravel Collection
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -762,7 +762,7 @@ class TestCartController extends Controller {
         * Type: array
 
 ## Set the extended information for the cart
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -802,7 +802,7 @@ $cart->setExtraInfo([
 ```
 
 ## Get the extended information of the cart
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -830,7 +830,7 @@ $extraInfo = $cart->getExtraInfo();
 ```
 
 ## Remove the extended information of the cart
-Syntax:
+**Syntax:**
 
 ```php
 /**
