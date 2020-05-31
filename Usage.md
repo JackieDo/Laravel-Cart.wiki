@@ -24,6 +24,8 @@
 ### [Advanced usage](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage)
 - [Grouping of the carts](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage#grouping-of-the-carts)
 - [Working with Details Collection](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage#working-with-details-collection)
+- [Using built-in tax system](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage#using-built---in-tax-system)
+- [Working with actions](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage#working-with-actions)
 - [Eloquent model association](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage#eloquent-model-association)
 - [Event and listener](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage#event-and-listener)
 - [Exceptions](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage#exceptions)

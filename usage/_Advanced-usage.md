@@ -165,6 +165,12 @@ $groupByTitle = Cart::name('shopping')->getDetails()->get('items')->groupBy('tit
 $groupByTitle = Cart::name('shopping')->getDetails()->items->groupBy('title');
 ```
 
+## Using built-in tax system
+This section is being edited, please comback later.
+
+## Working with actions
+This section is being edited, please comback later.
+
 ## Eloquent model association
 A special feature of Laravel Cart is association an Eloquent model with the cart item in the cart. Let's say you have a `Product` model in your application. With this feature, you can tell the cart that an item in the cart, is associated to a instance `Product` model. That way, you can access your instance of model right from instance of the cart item!
 
