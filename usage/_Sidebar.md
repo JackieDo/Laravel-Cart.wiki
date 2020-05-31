@@ -19,6 +19,7 @@
 - [Set the extended information for the cart](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#set-the-extended-information-for-the-cart)
 - [Get the extended information of the cart](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#get-the-extended-information-of-the-cart)
 - [Remove the extended information of the cart](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#remove-the-extended-information-of-the-cart)
+- [Destroy the cart](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#destroy-the-cart)
 
 ### [Advanced usage](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage)
 - [Grouping of the carts](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage#grouping-of-the-carts)

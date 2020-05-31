@@ -875,3 +875,19 @@ $cart->removeExtraInfo([
 // Or remove all information
 $cart->removeExtraInfo();
 ```
+
+## Destroy the cart
+**Syntax:**
+
+```php
+/**
+ * Remove cart from session
+ *
+ * @param  boolean $withEvent Enable firing the event
+ *
+ * @return boolean
+ */
+Cart::destroy($withEvent = true);
+```
+
+This method will remove the current cart from session include added items, applied taxes, applied actions, extended information and configurations of the cart.
