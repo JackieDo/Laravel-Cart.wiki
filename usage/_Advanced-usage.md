@@ -20,7 +20,7 @@ So you have 4 cart and the `shop_1`,` shop_2` and `shop_3` carts have been group
 - You can create a group with multi levels. Example: `shopping.shop.id_shop_1`, `shopping.shop.id_shop_2`... As such, you will have the `shop` group put under the` shopping` group.
 
 ### Check if the current cart has been grouped
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -32,7 +32,7 @@ Cart::hasBeenGrouped();
 ```
 
 ### Get the group name of any cart
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -44,7 +44,7 @@ Cart::getGroupName();
 ```
 
 ### Check if the cart belongs to a specific group
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -57,8 +57,8 @@ Syntax:
 Cart::isInGroup($groupName);
 ```
 
-### Get details information of the group as Laravel Collection
-Syntax:
+### Get details information of the group
+**Syntax:**
 
 ```php
 /**
@@ -76,7 +76,7 @@ Cart::getGroupDetails($groupName = null, $withCartsHaveNoItems = false, $withIte
 ```
 
 ### Set the extended information for the group
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -92,8 +92,10 @@ Syntax:
 Cart::setGroupExtraInfo($groupName, $information, $value = null);
 ```
 
+**Note:** If the `$groupName` parameter is not passed, the details of the parent group of current cart will be returned.
+
 ### Get the extended information of the group
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -110,7 +112,7 @@ Cart::getGroupExtraInfo($groupName, $information = null, $default = null);
 ```
 
 ### Remove the extended information of the group
-Syntax:
+**Syntax:**
 
 ```php
 /**
@@ -299,7 +301,94 @@ public function allFromCart($cartOrName);
 Example:
 
 ```php
-$product = Product::find(1);
+$product = YourEloquent::find(1);
 
 return ($product->hasInCart('shopping')) ? 'Yes' : 'No';
 ```
+
+## Event and listener
+The Laravel Cart package has events build in. Currently, there are 26 events available for you to listen for.
+
+| Event Name             | Fired                                                    | Parameters              |
+| ---------------------- | -------------------------------------------------------- | ----------------------- |
+| *cart.item.adding*     | When an item is being added to the cart.                 | ($item)                 |
+| *cart.item.added*      | When an item was added to the the cart.                  | ($item)                 |
+| *cart.item.updating*   | When an item in the cart is being updated.               | (&$attributes, $item)   |
+| *cart.item.updated*    | When an item in the cart was updated.                    | ($item)                 |
+| *cart.item.removing*   | When an item is being removed from the cart.             | ($item)                 |
+| *cart.item.removed*    | When an item was removed from the cart.                  | ($item)                 |
+| *cart.item.clearing*   | When all items is being removed from the cart.           | ($cart)                 |
+| *cart.item.cleared*    | When all items was removed from the cart.                | ($cart)                 |
+| *cart.tax.applying*    | When a tax is being applied to the cart.                 | ($tax)                  |
+| *cart.tax.applied*     | When a tax was applied to the the cart.                  | ($tax)                  |
+| *cart.tax.updating*    | When a tax in the cart is being updated.                 | (&$attributes, $tax)    |
+| *cart.tax.updated*     | When a tax in the cart was updated.                      | ($tax)                  |
+| *cart.tax.removing*    | When a tax is being removed from the cart.               | ($tax)                  |
+| *cart.tax.removed*     | When a tax was removed from the cart.                    | ($tax)                  |
+| *cart.tax.clearing*    | When all taxes is being removed from the cart.           | ($cart)                 |
+| *cart.tax.cleared*     | When all taxes was removed from the cart.                | ($cart)                 |
+| *cart.action.applying* | When an action is being applied to the cart or item.     | ($action)               |
+| *cart.action.applied*  | When an action was applied to the the cart or item.      | ($action)               |
+| *cart.action.updating* | When an action in the cart or item is being updated.     | (&$attributes, $action) |
+| *cart.action.updated*  | When an action in the cart or item was updated.          | ($action)               |
+| *cart.action.removing* | When an action is being removed from the cart or item.   | ($action)               |
+| *cart.action.removed*  | When an action was removed from the cart or item.        | ($action)               |
+| *cart.action.clearing* | When all actions is being removed from the cart or item. | ($cart)                 |
+| *cart.action.cleared*  | When all actions was removed from the cart or item.      | ($cart)                 |
+| *cart.destroying*      | When a cart is being destroyed.                          | ($cart)                 |
+| *cart.destroyed*       | When a cart was destroyed.                               | ()                      |
+
+For example, we can listen events in the boot method of your `EventServiceProvider`.
+
+```php
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
+use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Event;
+
+class EventServiceProvider extends ServiceProvider
+{
+// ...
+    /**
+     * Register any other events for your application.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        parent::boot();
+
+        Event::listen('cart.item.added', function ($item) {
+            if ($item->getQuantity() >= 2) {
+                $item->applyAction([
+                    // ...
+                ]);
+            }
+        });
+
+        // ...
+    }
+// ...
+}
+```
+
+**Note:**
+- These events can be disabled by passing the `$withEvent` parameter with a value of `false` to the corresponding methods. Example: `$cart->addItem([...], false);`
+- The parameters of events are actual entities. Be careful when working with them. It is possible to change the values ​​in the cart.
+- See more about Laravel Events [here](https://laravel.com/docs/7.x/events).
+
+## Exceptions
+The Laravel Cart package will throw exceptions if something goes wrong. This way it's easier to debug your code using the Laravel Cart package or to handle the error based on the type of exceptions. The Laravel Cart packages can throw the following exceptions:
+
+| Exception                    | Reason                                                                              |
+| ---------------------------- | ----------------------------------------------------------------------------------- |
+| *InvalidArgumentException*   | When you missed or entered invalid data into the required arguments of the methods. |
+| *InvalidAssociatedException* | When the associated class of the cart item doesn't exist.                           |
+| *InvalidModelException*      | When the associated model of the cart item doesn't exist.                           |
+| *InvalidCartNameException*   | When you name the cart or group with a string that is not allowed.                  |
+| *InvalidHashException*       | When the hash code information you provided doesn't exist.                          |
+| *UnknownCreatorException*    | When you retrieve an instance that does not exist in the cart.                      |
