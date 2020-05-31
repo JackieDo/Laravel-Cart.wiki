@@ -144,7 +144,7 @@ Example:
 
 ```php
 // Original way
-$allItems   = $cartDetails->get('items')
+$allItems   = $cartDetails->get('items');
 $neededItem = $allItems->get('item_12324nsadsr96hjasdf7858');
 $options    = $neededItem->get('options');
 $size       = $options->get('size');
