@@ -238,7 +238,7 @@ $cartItem = $model->addToCart('shopping', [
 ]);
 ```
 
-Do you remember that the added item instance has an attribute called `associated_class`? Now when you retrieve this attribute (`$cartItem->getAssociatedClass()` or `$cartItem->get('associated_class')`), you will see the name of the class that this item associated with. Furthermore, now you can be able to directly access your model from this item instance through the `getModel()` method. Example:
+Do you remember that the added item instance has an attribute called `associated_class`? Now when you retrieve this attribute (`$cartItem->getAssociatedClass()`), you will see the name of the class that this item associated with. Furthermore, now you can be able to directly access your model from this item instance through the `getModel()` method. Example:
 
 ```php
 $model = $cartItem->getModel(); // Retrieve your eloquent model from the added item

@@ -21,4 +21,6 @@
 - [Remove the extended information of the cart](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#remove-the-extended-information-of-the-cart)
 
 ### [Advanced usage](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage)
-- [Grouping of the carts](#grouping-of-the-carts)
+- [Grouping of the carts](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage#grouping-of-the-carts)
+- [Working with Details Collection](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage#working-with-details-collection)
+- [Eloquent model association](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage#eloquent-model-association)
