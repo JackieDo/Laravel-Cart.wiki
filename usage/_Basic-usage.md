@@ -267,37 +267,37 @@ $recentArticle  = $recentlyViewed->addItem([
 ### The available input attributes of the addItem() method
 You can pass the `addItem()` method an array of the following keys:
 
-* `id`:
+* **`id`**:
     - Description: Raw id of the item, such as information from the id field in the database.
     - Type: string | int
     - Required: true
     - Default: null
-* `title`:
+* **`title`**:
     - Description: The name of the item.
     - Type: string
     - Required: true
     - Default: null
-* `quantity`:
+* **`quantity`**:
     - Description: Number of items to add to the cart.
     - Type: int
     - Required: false
     - Default: 1
-* `price`:
+* **`price`**:
     - Description: The price of the item.
     - Type: float
     - Required: false
     - Default: 0
-* `options`:
+* **`options`**:
     - Description: Optional item information, such as size, color...
     - Type: array
     - Required: false
     - Default: []
-* `taxable`:
+* **`taxable`**:
     - Description: Specifies whether this item is taxable or not (will be explained later in advanced usage).
     - Type: boolean
     - Required: false
     - Default: true
-* `extra_info`:
+* **`extra_info`**:
     - Description: Store other extended information.
     - Type: array
     - Required: false
