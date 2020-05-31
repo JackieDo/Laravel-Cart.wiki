@@ -264,8 +264,7 @@ $recentArticle  = $recentlyViewed->addItem([
 ]);
 ```
 
-**The available input attributes of the addItem() method:**
-
+### The available input attributes of the addItem() method
 You can pass the `addItem()` method an array of the following keys:
 
 * `id`:
@@ -304,8 +303,7 @@ You can pass the `addItem()` method an array of the following keys:
     - Required: false
     - Default: []
 
-**The attributes of added item:**
-
+### The attributes of added item
 Result of the `addItem()` method is an object. It contains the attributes that you passed into the `addItem()` method and has some other special attributes:
 
 * `hash`:
@@ -374,8 +372,7 @@ $quantity  = $cartItem->getQuantity();
 $extraInfo = $cartItem->getExtraInfo();
 ```
 
-**Some methods of added item:**
-
+### Some methods of added item
 The added item has a few helpful methods:
 
 * `getDetails($withActions = true)`:
