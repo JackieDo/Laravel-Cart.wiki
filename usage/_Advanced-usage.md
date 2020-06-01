@@ -322,7 +322,7 @@ The Laravel Cart package has events build in. Currently, there are 26 events ava
 | *cart.item.updating*   | When an item in the cart is being updated.               | (&$attributes, $item)   |
 | *cart.item.updated*    | When an item in the cart was updated.                    | ($item)                 |
 | *cart.item.removing*   | When an item is being removed from the cart.             | ($item)                 |
-| *cart.item.removed*    | When an item was removed from the cart.                  | ($item)                 |
+| *cart.item.removed*    | When an item was removed from the cart.                  | ($itemHash, $cart)      |
 | *cart.item.clearing*   | When all items is being removed from the cart.           | ($cart)                 |
 | *cart.item.cleared*    | When all items was removed from the cart.                | ($cart)                 |
 | *cart.tax.applying*    | When a tax is being applied to the cart.                 | ($tax)                  |
@@ -330,7 +330,7 @@ The Laravel Cart package has events build in. Currently, there are 26 events ava
 | *cart.tax.updating*    | When a tax in the cart is being updated.                 | (&$attributes, $tax)    |
 | *cart.tax.updated*     | When a tax in the cart was updated.                      | ($tax)                  |
 | *cart.tax.removing*    | When a tax is being removed from the cart.               | ($tax)                  |
-| *cart.tax.removed*     | When a tax was removed from the cart.                    | ($tax)                  |
+| *cart.tax.removed*     | When a tax was removed from the cart.                    | ($taxHash, $cart)       |
 | *cart.tax.clearing*    | When all taxes is being removed from the cart.           | ($cart)                 |
 | *cart.tax.cleared*     | When all taxes was removed from the cart.                | ($cart)                 |
 | *cart.action.applying* | When an action is being applied to the cart or item.     | ($action)               |
@@ -338,7 +338,7 @@ The Laravel Cart package has events build in. Currently, there are 26 events ava
 | *cart.action.updating* | When an action in the cart or item is being updated.     | (&$attributes, $action) |
 | *cart.action.updated*  | When an action in the cart or item was updated.          | ($action)               |
 | *cart.action.removing* | When an action is being removed from the cart or item.   | ($action)               |
-| *cart.action.removed*  | When an action was removed from the cart or item.        | ($action)               |
+| *cart.action.removed*  | When an action was removed from the cart or item.        | ($actionHash, $cart)    |
 | *cart.action.clearing* | When all actions is being removed from the cart or item. | ($cart)                 |
 | *cart.action.cleared*  | When all actions was removed from the cart or item.      | ($cart)                 |
 | *cart.destroying*      | When a cart is being destroyed.                          | ($cart)                 |
