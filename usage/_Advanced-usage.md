@@ -275,7 +275,7 @@ The applied tax has a few helpful methods:
     - Return: mixed
     - Example: `$tax->getOriginal('rate')`
 
-#### Get details information of the tax
+### Get details information of the tax
 **Syntax:**
 
 ```php
@@ -286,6 +286,8 @@ The applied tax has a few helpful methods:
  */
 getDetails();
 ```
+
+This method works similar to the `getDetails()` method of item or cart. The result of this method always has the `hash`, `id`, `title`, `rate`, `amount` and `extra_info` keys.
 
 ### Check for the existence of a tax in the cart
 **Syntax:**
@@ -300,8 +302,6 @@ getDetails();
  */
 Cart::hasTax($taxHash);
 ```
-
-This method works similar to the `getDetails()` method of item or cart. The result of this method always has the `hash`, `id`, `title`, `rate`, `amount` and `extra_info` keys.
 
 ### Get the specific applied tax
 **Syntax:**
