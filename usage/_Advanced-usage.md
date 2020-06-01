@@ -165,8 +165,254 @@ $groupByTitle = Cart::name('shopping')->getDetails()->get('items')->groupBy('tit
 $groupByTitle = Cart::name('shopping')->getDetails()->items->groupBy('title');
 ```
 
-## Using built-in tax system
-This section is being edited, please comback later.
+## Working with tax
+Laravel Cart has a built-in taxing system that applies to the carts. You can decide whether to use this system or not.
+
+### Enabled built-in taxing system
+You can do this by setting the `use_builtin_tax` entry in the configuration file to true (see [here](https://github.com/JackieDo/Laravel-Cart/wiki/Install-and-Config#use-built-in-tax-system)).
+
+You can also decide whether each cart uses this taxing system with the following syntax:
+
+```php
+/**
+ * Enable or disable built-in tax system for the cart.
+ * This is only possible if the cart is empty
+ *
+ * @param  boolean $status
+ *
+ * @return $this
+ */
+Cart::useBuiltinTax($status = true);
+```
+
+**Note:**
+- You can only set this status if the cart is empty, meaning that no items have been added, no taxes or actions have been applied.
+- To check if current cart is using this taxing system, simply call the `isEnabledBuiltinTax()` method.
+- If the cart is non-commcercial cart, this taxing system will be disabled.
+
+### Apply a tax to the cart
+**Syntax:**
+
+```php
+/**
+ * Add a tax into the taxes container of this cart
+ *
+ * @param  array   $attributes The tax attributes
+ * @param  boolean $withEvent  Enable firing the event
+ *
+ * @return Jackiedo\Cart\Tax|null
+ */
+Cart::applyTax(array $attributes = [], $withEvent = true)
+```
+
+**Example:**
+
+```php
+$cart = Cart::name('shopping');
+
+$tax = $cart->applyTax([
+    'id'         => 123,
+    'title'      => 'VAT 10%',
+    'rate'       => 10,
+    'extra_info' => [
+        'description'    => 'The V.A.T tax',
+        'reference_link' => 'https://example.com'
+    ]
+]);
+```
+
+#### The available input attributes of the applyTax() method
+You can pass the `applyTax()` method an array of the following keys:
+
+* **`id`**:
+    - Description: Raw id of the tax, such as information from the id field in the database.
+    - Type: string | int
+    - Required: true
+    - Default: null
+* **`title`**:
+    - Description: The short title of the tax.
+    - Type: string
+    - Required: true
+    - Default: null
+* **`rate`**:
+    - Description: The taxed rate.
+    - Type: float
+    - Required: true
+    - Default: The `default_tax_rate` setting in the configuration file (see [here](https://github.com/JackieDo/Laravel-Cart/wiki/Install-and-Config#default-tax-rate))
+* **`extra_info`**:
+    - Description: Store other extended information.
+    - Type: array
+    - Required: false
+    - Default: []
+
+#### The attributes of applied tax
+Result of the `applyTax()` method is an object. It contains the attributes that you passed into the `applyTax()` method and has some other special attributes:
+
+* **`hash`**:
+    - Description: The unique identifier of tax in the cart.
+    - Type: string
+* **`amount`**:
+    - Description: The clacualted tax amount for the cart.
+    - Type: float
+
+Just like added items, these tax attributes can also be accessed by the `get()` method or by the corresponding getter. See [here](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#the-attributes-of-added-item).
+
+#### Some methods of applied tax
+The applied tax has a few helpful methods:
+
+* **`getDetails($withActions = true)`**:
+    - Description: Retrieve all details information of applied tax as Laravel Collection.
+    - Return: object (Jackiedo\Cart\Details)
+* **`getCart()`**:
+    - Description: Retrieve the cart that this tax belongs to.
+    - Return: object (Jackiedo\Cart\Cart)
+* **`getExtraInfo($information = null)`**:
+    - Description: Get value of one or some extended informations of this item using "dot" notation like as the Arr::get() helper of Laravel.
+    - Return: mixed
+    - Example: `$tax->getExtraInfo('description')`
+* **`getOriginal($attribute = null)`**:
+    - Description: Get the original attribute value of this item.
+    - Return: mixed
+    - Example: `$tax->getOriginal('rate')`
+
+#### Get details information of the tax
+**Syntax:**
+
+```php
+/**
+ * Get details of the applied tax as a collection
+ *
+ * @return Jackiedo\Cart\Details
+ */
+getDetails();
+```
+
+### Check for the existence of a tax in the cart
+**Syntax:**
+
+```php
+/**
+ * Determines if the tax exists in the cart
+ *
+ * @param  string $taxHash The unique identifier of the tax
+ *
+ * @return boolean
+ */
+Cart::hasTax($taxHash);
+```
+
+This method works similar to the `getDetails()` method of item or cart. The result of this method always has the `hash`, `id`, `title`, `rate`, `amount` and `extra_info` keys.
+
+### Get the specific applied tax
+**Syntax:**
+
+```php
+/**
+ * Get an applied tax in the cart
+ *
+ * @param  string $taxHash The unique identifire of the tax instance
+ *
+ * @return Jackiedo\Cart\Tax
+ */
+Cart::getTax($taxHash);
+```
+
+### Update the specific applied tax
+**Syntax:**
+
+```php
+/**
+ * Update a tax in the taxes container
+ *
+ * @param  string  $taxHash    The unique identifire of the tax instance
+ * @param  array   $attributes The new attributes
+ * @param  boolean $withEvent  Enable firing the event
+ *
+ * @return Jackiedo\Cart\Tax|null
+ */
+Cart::updateTax($taxHash, array $attributes = [], $withEvent = true);
+```
+
+**Note:** You can only update the `title`, `rate`, `extra_info` attributes.
+
+### Get some specific taxes in the cart
+***Syntax:***
+
+```php
+/**
+ * Get all tax of this cart that match the given filter
+ *
+ * @param  mixed   $filter    Search filter
+ * @param  boolean $complyAll Indicates that the results returned must satisfy
+ *                            all the conditions of the filter at the same time
+ *                            or that only parts of the filter.
+ *
+ * @return array
+ */
+Cart::getTaxes($filter = null, $complyAll = true);
+```
+
+This method works relatively similar to the `getItems()` method. You can refer to [here](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#get-some-specific-cart-items)
+
+### Count the number of taxes in the cart
+**Syntax:**
+
+```php
+/**
+ * Count all taxes in the cart that match the given filter
+ *
+ * @param  mixed   $filter    Search filter
+ * @param  boolean $complyAll Indicates that the results returned must satisfy
+ *                            all the conditions of the filter at the same time
+ *                            or that only parts of the filter.
+ *
+ * @return integer
+ */
+Cart::countTaxes($filter = null, $complyAll = true);
+```
+
+### Remove the specific applied tax
+**Syntax:**
+
+```php
+/**
+ * Remove an applied tax from the cart
+ *
+ * @param  string  $taxHash   The unique identifier of the tax instance
+ * @param  boolean $withEvent Enable firing the event
+ *
+ * @return $this
+ */
+Cart::removeTax($taxHash, $withEvent = true);
+```
+
+### Remove all applied taxes
+**Syntax:**
+
+```php
+/**
+ * Remove all apllied taxes from the cart
+ *
+ * @param  boolean $withEvent Enable firing the event
+ *
+ * @return $this
+ */
+Cart::clearTaxes($withEvent = true);
+```
+
+### Get taxable amount of the cart
+**Syntax:**
+
+```php
+/**
+ * Calculate total taxable amounts include the taxable amount of cart and all items
+ *
+ * @return float
+ */
+Cart::getTaxableAmount();
+```
+
+This method used to calculate the total amount to be taxed includes the taxable amounts of the cart and all items. Based on this amount and the `rate` attribute of the tax, we can get the tax amount to be paid (the `amount` attribute of the tax).
 
 ## Working with actions
 This section is being edited, please comback later.

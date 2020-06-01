@@ -339,7 +339,7 @@ The attributes of an added item can be accessed using the `get()` method with th
  *
  * @return mixed
  */
-Cart::get($attribute, $default = null);
+get($attribute, $default = null);
 ```
 
 **Example:**
@@ -361,7 +361,7 @@ The attributes of an added item can also be accessed using a corresponding gette
  *
  * @return mixed
  */
-Cart::getAttributeNameInCamelCase();
+getAttributeNameInCamelCase();
 ```
 
 **Example:**
