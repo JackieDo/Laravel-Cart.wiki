@@ -742,11 +742,11 @@ $action = $cart->applyAction([
     'value' => -10
 ]);
 
-print_r($action->getAmount());      // Will output -10
+print_r($action->getAmount());      // -10
 
-print_r($cart->getItemsSubtotal()); // Will output 800
-print_r($cart->sumActionsAmount()); // Will output -10
-print_r($cart->getSubtotal());      // Will output 790
+print_r($cart->getItemsSubtotal()); // 800
+print_r($cart->sumActionsAmount()); // -10
+print_r($cart->getSubtotal());      // 790
 ```
 
 **Example 1 - Apply action to the cart - Value is percentage:**
@@ -774,11 +774,11 @@ $action = $cart->applyAction([
     'value' => '-10%'
 ]);
 
-print_r($action->getAmount());      // Will output -80
+print_r($action->getAmount());      // -80
 
-print_r($cart->getItemsSubtotal()); // Will output 800
-print_r($cart->sumActionsAmount()); // Will output -80
-print_r($cart->getSubtotal());      // Will output 720
+print_r($cart->getItemsSubtotal()); // 800
+print_r($cart->sumActionsAmount()); // -80
+print_r($cart->getSubtotal());      // 720
 ```
 
 **Example 3 - Apply action to the item - Value is float type:**
@@ -814,19 +814,19 @@ $action2 = $item2->applyAction([
     'target' => 'price'
 ]);
 
-print_r($action1->getAmount());      // Will output -10
-print_r($item1->getTotalPrice());    // Will output 400
-print_r($item1->sumActionsAmount()); // Will output -10
-print($item1->getSubtotal());        // Will output 390
+print_r($action1->getAmount());      // -10
+print_r($item1->getTotalPrice());    // 400
+print_r($item1->sumActionsAmount()); // -10
+print($item1->getSubtotal());        // 390
 
-print_r($action2->getAmount());      // Will output -20
-print_r($item2->getTotalPrice());    // Will output 400
-print_r($item2->sumActionsAmount()); // Will output -20
-print($item2->getSubtotal());        // Will output 380
+print_r($action2->getAmount());      // -20
+print_r($item2->getTotalPrice());    // 400
+print_r($item2->sumActionsAmount()); // -20
+print($item2->getSubtotal());        // 380
 
-print_r($cart->getItemsSubtotal());  // Will output 770
-print_r($cart->sumActionsAmount());  // Will output 0
-print_r($cart->getSubtotal());       // Will output 770
+print_r($cart->getItemsSubtotal());  // 770
+print_r($cart->sumActionsAmount());  // 0
+print_r($cart->getSubtotal());       // 770
 ```
 
 **Example 4 - Apply action to the item - Value is percentage:**
@@ -862,19 +862,19 @@ $action2 = $item2->applyAction([
     'target' => 'price'
 ]);
 
-print_r($action1->getAmount());      // Will output -40
-print_r($item1->getTotalPrice());    // Will output 400
-print_r($item1->sumActionsAmount()); // Will output -40
-print($item1->getSubtotal());        // Will output 360
+print_r($action1->getAmount());      // -40
+print_r($item1->getTotalPrice());    // 400
+print_r($item1->sumActionsAmount()); // -40
+print($item1->getSubtotal());        // 360
 
-print_r($action2->getAmount());      // Will output -40
-print_r($item2->getTotalPrice());    // Will output 400
-print_r($item2->sumActionsAmount()); // Will output -40
-print($item2->getSubtotal());        // Will output 360
+print_r($action2->getAmount());      // -40
+print_r($item2->getTotalPrice());    // 400
+print_r($item2->sumActionsAmount()); // -40
+print($item2->getSubtotal());        // 360
 
-print_r($cart->getItemsSubtotal());  // Will output 720
-print_r($cart->sumActionsAmount());  // Will output 0
-print_r($cart->getSubtotal());       // Will output 720
+print_r($cart->getItemsSubtotal());  // 720
+print_r($cart->sumActionsAmount());  // 0
+print_r($cart->getSubtotal());       // 720
 ```
 
 #### The rules attribute of action
@@ -915,9 +915,10 @@ $action2 = $cart->applyAction([
     ]
 ]);
 
-print_r($action1->getAmount());     // Will output 0
-print_r($action2->getAmount());     // Will output -40
-print_r($cart->sumActionsAmount()); // Will output -40
+print_r($action1->getAmount());     // 0
+print_r($action2->getAmount());     // -40
+print_r($cart->sumActionsAmount()); // -40
+print_r($cart->getSubtotal());      // 360 (400 - 40)
 ```
 
 **Note:**
@@ -993,10 +994,11 @@ $action3 = $cart->applyAction([
 // because $action1 and $action2 are not
 // in same group with it
 
-print_r($action1->getAmount());     // Will output 0
-print_r($action2->getAmount());     // Will output -40
-print_r($action3->getAmount());     // Will output 20
-print_r($cart->sumActionsAmount()); // Will output -20
+print_r($action1->getAmount());     // 0
+print_r($action2->getAmount());     // -40
+print_r($action3->getAmount());     // 20
+print_r($cart->sumActionsAmount()); // -20 (-40 + 20)
+print_r($cart->getSubtotal());      // 380 (400 - 20)
 ```
 
 ##### The `include_calculations` rule
@@ -1057,10 +1059,11 @@ $action3 = $cart->applyAction([
     ]
 ]);
 
-print_r($action1->getAmount());     // Will output -40 (-10% of 400)
-print_r($action2->getAmount());     // Will output -36 (-10% of 360)
-print_r($action3->getAmount());     // Will output 40 (10% of 400)
-print_r($cart->sumActionsAmount()); // Will output -36
+print_r($action1->getAmount());     // -40 (-10% of 400)
+print_r($action2->getAmount());     // -36 (-10% of 360)
+print_r($action3->getAmount());     // 40 (10% of 400)
+print_r($cart->sumActionsAmount()); // -36 (-40 -36 + 40)
+print_r($cart->getSubtotal());      // 364 (400 - 36)
 ```
 
 ##### The `max_amount` rule
