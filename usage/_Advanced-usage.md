@@ -884,7 +884,7 @@ This attribute is set as an array of rules. Available rules are `enable`, `taxab
 - Type: boolean
 - Available values: true | false
 
-This rule allows us to enable or disable the current action. It is more useful than having to add or delete actions repeatedly, which will change the order of action. The amount of an action is only calculated when that action is enabled.
+This rule allows to enable or disable the current action. It is more useful than having to add or delete actions repeatedly, which will change the order of action. The amount of an action is only calculated when that action is enabled.
 
 **Example:**
 
@@ -935,7 +935,7 @@ If you set this rule to true, the activation status of the action may be changed
 - Type: null | string
 - Available values: null | 'previous_actions' | 'same_group_previous_actions' | 'previous_groups'
 
-This rule allows us to disable one or several other actions when they are applied to the same instance. Depending on the value of the rule, we determine which actions will be disabled.
+This rule allows to disable one or several other actions when they are applied to the same instance. Depending on the value of the rule, we determine which actions will be disabled.
 
 - `null`: Do not disable any rules.
 - `previous_actions`: Disable pre-applied actions if they allow and irrespective of group.
@@ -997,7 +997,7 @@ $action3 = $cart->applyAction([
 print_r($action1->getAmount());     // 0
 print_r($action2->getAmount());     // -40
 print_r($action3->getAmount());     // 20
-print_r($cart->sumActionsAmount()); // -20 (-40 + 20)
+print_r($cart->sumActionsAmount()); // -20 (- 40 + 20)
 print_r($cart->getSubtotal());      // 380 (400 - 20)
 ```
 
@@ -1062,19 +1062,38 @@ $action3 = $cart->applyAction([
 print_r($action1->getAmount());     // -40 (-10% of 400)
 print_r($action2->getAmount());     // -36 (-10% of 360)
 print_r($action3->getAmount());     // 40 (10% of 400)
-print_r($cart->sumActionsAmount()); // -36 (-40 -36 + 40)
+print_r($cart->sumActionsAmount()); // -36 (- 40 - 36 + 40)
 print_r($cart->getSubtotal());      // 364 (400 - 36)
 ```
 
-##### The `max_amount` rule
+##### The `max_amount` and `min_amount` rule
 - Type: null | float
 
-This section is being edited, please comback later.
+This rule allows to determine the limit of the calculation. It only works when the `value` attribute of action is a percentage. Example:
 
-##### The `min_amount` rule
-- Type: null | float
+```php
+$cart = Cart::name('shopping');
+$item = $cart->addItem([
+    'id'       => 1,
+    'title'    => 'Example product',
+    'quantity' => 2,
+    'price'    => 200
+]);
 
-This section is being edited, please comback later.
+$action = $cart->applyAction([
+    'group' => 'discount',
+    'id'    => 1,
+    'title' => 'Discount 10%',
+    'value' => '-10%',
+    'rules' => [
+        'max_amount' => -30 // Discount 10% but do not exceed -30
+    ]
+]);
+
+print_r($action->getAmount());      // -30
+print_r($cart->sumActionsAmount()); // -30
+print_r($cart->getSubtotal());      // 370 (400 - 30)
+```
 
 ##### The `taxable` rule
 - Type: boolean
