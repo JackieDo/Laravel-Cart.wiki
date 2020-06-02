@@ -880,7 +880,7 @@ print_r($cart->getSubtotal());       // Will output 720
 #### The rules attribute of action
 This attribute is set as an array of rules. Available rules are `enable`, `taxable`, `allow_others_disable`, `disable_others`, `include_calculations`, `max_amount`, `min_amount`.
 
-##### **The `enable` rule**
+##### The `enable` rule
 - Type: boolean
 - Available values: true | false
 
