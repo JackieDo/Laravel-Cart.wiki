@@ -190,6 +190,14 @@ Cart::useBuiltinTax($status = true);
 - To check if current cart is using this taxing system, simply call the `isEnabledBuiltinTax()` method.
 - If the cart is non-commcercial cart, this taxing system will be disabled.
 
+### Tax calculation method of the taxing system
+The built-in tax system of Laravel Cart calculates the tax amount through 2 steps:
+
+- Step 1: Calculates the taxable amount of all items in the cart (including taxable actions that apply to the item).
+- Step 2: Calculates the taxable amount of applied actions to the cart.
+- Step 3: Calculates the total taxable amount by sum the amounts in steps 1 and 2.
+- Step 4: Calculates the tax amount based on the tax rate and the total taxable amount.
+
 ### Apply a tax to the cart
 **Syntax:**
 
@@ -221,6 +229,8 @@ $tax = $cart->applyTax([
 ]);
 ```
 
+**Note:** You can apply many different tax to your cart.
+
 #### The available input attributes of the applyTax() method
 You can pass the `applyTax()` method an array of the following keys:
 
@@ -235,7 +245,7 @@ You can pass the `applyTax()` method an array of the following keys:
     - Required: true
     - Default: null
 * **`rate`**:
-    - Description: The taxed rate.
+    - Description: The tax rate.
     - Type: float
     - Required: true
     - Default: The `default_tax_rate` setting in the configuration file (see [here](https://github.com/JackieDo/Laravel-Cart/wiki/Install-and-Config#default-tax-rate))
@@ -287,7 +297,7 @@ The applied tax has a few helpful methods:
 getDetails();
 ```
 
-This method works similar to the `getDetails()` method of item or cart. The result of this method always has the `hash`, `id`, `title`, `rate`, `amount` and `extra_info` keys.
+The result of this method always has the `hash`, `id`, `title`, `rate`, `amount` and `extra_info` keys.
 
 ### Check for the existence of a tax in the cart
 **Syntax:**
@@ -400,7 +410,7 @@ Cart::removeTax($taxHash, $withEvent = true);
 Cart::clearTaxes($withEvent = true);
 ```
 
-### Get taxable amount of the cart
+### Get total taxable amount of the cart
 **Syntax:**
 
 ```php
@@ -412,7 +422,7 @@ Cart::clearTaxes($withEvent = true);
 Cart::getTaxableAmount();
 ```
 
-This method used to calculate the total amount to be taxed includes the taxable amounts of the cart and all items. Based on this amount and the `rate` attribute of the tax, we can get the tax amount to be paid (the `amount` attribute of the tax).
+**Note:** Refer to the tax calculation method [here](#tax-calculation-method-of-the-taxing-system)
 
 ## Working with actions
 This section is being edited, please comback later.
