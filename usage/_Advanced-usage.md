@@ -934,7 +934,70 @@ If you set this rule to true, the activation status of the action may be changed
 - Type: null | string
 - Available values: null | 'previous_actions' | 'same_group_previous_actions' | 'previous_groups'
 
-This section is being edited, please comback later.
+This rule allows us to disable one or several other actions when they are applied to the same instance. Depending on the value of the rule, we determine which actions will be disabled.
+
+- `null`: Do not disable any rules.
+- `previous_actions`: Disable pre-applied actions if they allow and irrespective of group.
+- `same_group_previous_actions`: Disable pre-applied actions if they allow and in the same group as this one.
+- `previous_groups`: Disable the actions that are in the group before this action group if they allow.
+
+**Example:**
+
+```php
+$cart = Cart::name('shopping');
+$item = $cart->addItem([
+    'id'       => 1,
+    'title'    => 'Example product',
+    'quantity' => 2,
+    'price'    => 200
+]);
+
+$action1 = $cart->applyAction([
+    'group' => 'discount',
+    'id'    => 1,
+    'title' => 'Discount 10%',
+    'value' => '-10%',
+    'rules' => [
+        'enable'               => true,
+        'allow_others_disable' => true
+    ]
+]);
+
+$action2 = $cart->applyAction([
+    'group' => 'discount',
+    'id'    => 2,
+    'title' => 'Discount 10% again',
+    'value' => '-10%',
+    'rules' => [
+        'enable'               => true,
+        'allow_others_disable' => true
+        'disable_others'       => 'previous_actions'
+    ]
+]);
+
+$action3 = $cart->applyAction([
+    'group' => 'additional_costs',
+    'id'    => 3,
+    'title' => 'Shipping cost 20$',
+    'value' => 20,
+    'rules' => [
+        'enable'         => true,
+        'disable_others' => 'same_group_previous_actions',
+    ]
+]);
+
+// $action1 will be disabled by $action2
+// because it is pre-applied $action2
+
+// $action3 will not disable any action
+// because $action1 and $action2 are not
+// in same group with it
+
+print_r($action1->getAmount());     // Will output 0
+print_r($action2->getAmount());     // Will output -40
+print_r($action3->getAmount());     // Will output 20
+print_r($cart->sumActionsAmount()); // Will output -20
+```
 
 ##### The `include_calculations` rule
 - Type: null | string
