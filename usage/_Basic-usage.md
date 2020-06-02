@@ -395,6 +395,9 @@ The added item has a few helpful methods:
     - Description: Get the original attribute value of this item.
     - Return: mixed
     - Example: `$cartItem->getOriginal('price')`
+* **`isTaxable()`**:
+    - Description: Alias of the `getTaxable()` method
+    - Return: boolean
 
 ### Get details information of the item
 **Method syntax:**

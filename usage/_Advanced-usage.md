@@ -422,7 +422,33 @@ public function clearTaxes($withEvent = true);
 public function getTaxableAmount();
 ```
 
-**Note:** Refer to the tax calculation method [here](#tax-calculation-method-of-the-taxing-system)
+**Note:** Refer to the tax calculation method [here](#tax-calculation-method-of-the-taxing-system).
+
+### Get total tax rate
+**Method syntax:**
+
+```php
+/**
+ * Get the total tax rate applied to the current cart.
+ *
+ * @return float
+ */
+public function getTaxRate();
+```
+
+### Get total tax amount
+**Method syntax:**
+
+```php
+/**
+ * Get the total tax amount applied to the current cart.
+ *
+ * @return float
+ */
+public function getTaxAmount();
+```
+
+**Note:** Refer to the tax calculation method [here](#tax-calculation-method-of-the-taxing-system).
 
 ## Working with actions
 ### What is action?
@@ -556,6 +582,12 @@ The added item has a few helpful methods:
     - Description: Get the original attribute value of this action.
     - Return: mixed
     - Example: `$action->getOriginal('value')`
+* **`isEnabled()`**:
+    - Description: Indicates whether this action is enabled
+    - Return: boolean
+* **`isTaxable()`**:
+    - Description: Indicates whether this action is taxable
+    - Return: boolean
 
 #### Get details information of the action
 **Method syntax:**
