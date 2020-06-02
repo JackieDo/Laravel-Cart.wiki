@@ -612,7 +612,8 @@ use Illuminate\Support\Facades\Event;
 
 class EventServiceProvider extends ServiceProvider
 {
-// ...
+    // ...
+
     /**
      * Register any other events for your application.
      *
@@ -632,7 +633,8 @@ class EventServiceProvider extends ServiceProvider
 
         // ...
     }
-// ...
+
+    // ...
 }
 ```
 
