@@ -880,6 +880,20 @@ print_r($cart->getSubtotal());       // 720
 #### The rules attribute of action
 This attribute is set as an array of rules. Available rules are `enable`, `taxable`, `allow_others_disable`, `disable_others`, `include_calculations`, `max_amount`, `min_amount`.
 
+The default value of the rules can be set in the configuration file or using the `setDefaultActionRules()` method of the cart instance with the syntax:
+
+```php
+/**
+ * Set default action rules for the cart.
+ * This is only possible if the cart is empty
+ *
+ * @param array $rules The default action rules
+ */
+public function setDefaultActionRules(array $rules = []);
+```
+
+**Note:** The above method is only available when the cart is empty (not adding items, not applying actions and taxes).
+
 ##### The `enable` rule
 - Type: boolean
 - Available values: true | false
@@ -1008,9 +1022,9 @@ print_r($cart->getSubtotal());      // 380 (400 - 20)
 This rule allows to includes the calculation of one or more actions into the target before the calculation for this action. Depending on the value of the rule, we determine which calculation of the action will be included in the target.
 
 - `null`: Always calculate based on the target.
-- `previous_actions`: Calculation after adding the calculation of pre-applied actions to the target, irrespective of group.
-- `same_group_previous_actions`: Calculation after adding the calculation of pre-applied actions to the target if they are in the same group as this one.
-- `previous_groups`: Calculation after adding the calculation of pre-applied actions to the target if they are in the group before this action group.
+- `previous_actions`: Calculate after adding the calculation of pre-applied actions to the target, irrespective of group.
+- `same_group_previous_actions`: Calculate after adding the calculation of pre-applied actions to the target if they are in the same group as this one.
+- `previous_groups`: Calculate after adding the calculation of actions in the group before this action group to the target.
 
 **Example:**
 
@@ -1099,7 +1113,88 @@ print_r($cart->getSubtotal());      // 370 (400 - 30)
 - Type: boolean
 - Available values: true | false
 
-This section is being edited, please comback later.
+This rule indicates whether the amount of the action is taxable. It only works if the built-in taxing system has been activated.
+
+**Example:**
+
+```php
+$cart = Cart::name('shopping');
+$item = $cart->addItem([
+    'id'       => 1,
+    'title'    => 'Example product',
+    'quantity' => 2,
+    'price'    => 200,
+    'taxable'  => true
+]);
+
+$action1 = $cart->applyAction([
+    'group' => 'discount',
+    'id'    => 1,
+    'title' => 'Discount 10%',
+    'value' => '-10%',
+]);
+
+$action2 = $cart->applyAction([
+    'group' => 'additional_costs',
+    'id'    => 1,
+    'title' => 'Shipping costs',
+    'value' => '20',
+    'rules'  => [
+        'taxable' => false // Not taxable
+    ]
+]);
+
+$tax = $cart->applyTax([
+    'id'    => 1,
+    'title' => 'VAT 10%',
+    'rate'  => 10
+]);
+
+print_r($action1->getAmount());     // -40
+print_r($action2->getAmount());     // 20
+print_r($cart->sumActionsAmount()); // -20
+print_r($cart->getSubtotal());      // 380 (400 - 20)
+print_r($cart->getTaxableAmount()); // 360 (400 - 40)
+print_r($cart->getTaxAmount());     // 36 (360 * 10%)
+print_r($cart->getTotal());         // 416 (380 + 36)
+```
+
+**Note:** Based on the calculation method of the built-in tax system, if this action applies to an item that is set to be non-taxable, this action is also not taxable.
+
+**Example:**
+
+```php
+$cart = Cart::name('shopping')->useBuiltinTax(true);
+$item = $cart->addItem([
+    'id'       => 1,
+    'title'    => 'Example product',
+    'quantity' => 2,
+    'price'    => 200,
+    'taxable'  => false // look at here
+]);
+
+$action = $item->applyAction([
+    'group' => 'discount',
+    'id'    => 1,
+    'title' => 'Discount 10%',
+    'value' => '-10%',
+    'rules' => [
+        'taxable' => true // look at here
+    ]
+]);
+
+$tax = $cart->applyTax([
+    'id'    => 1,
+    'title' => 'VAT 10%',
+    'rate'  => 10
+]);
+
+print_r($action->isTaxable() ? 'True' : 'False'); // False
+print_r($cart->getSubtotal());                    // 360
+print_r($cart->getTaxableAmount());               // 0
+print_r($cart->getTaxAmount());                   // 0
+print_r($cart->getTotal());                       // 360
+```
 
 ## Eloquent model association
 A special feature of Laravel Cart is association an Eloquent model with the cart item in the cart. Let's say you have a `Product` model in your application. With this feature, you can tell the cart that an item in the cart, is associated to a instance `Product` model. That way, you can access your instance of model right from instance of the cart item!
