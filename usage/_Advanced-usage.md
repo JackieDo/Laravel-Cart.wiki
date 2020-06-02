@@ -937,15 +937,25 @@ If you set this rule to true, the activation status of the action may be changed
 This section is being edited, please comback later.
 
 ##### The `include_calculations` rule
+- Type: null | string
+- Available values: null | 'previous_actions' | 'same_group_previous_actions' | 'previous_groups'
+
 This section is being edited, please comback later.
 
 ##### The `max_amount` rule
+- Type: null | float
+
 This section is being edited, please comback later.
 
 ##### The `min_amount` rule
+- Type: null | float
+
 This section is being edited, please comback later.
 
 ##### The `taxable` rule
+- Type: boolean
+- Available values: true | false
+
 This section is being edited, please comback later.
 
 ## Eloquent model association
