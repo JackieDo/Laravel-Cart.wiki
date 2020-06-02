@@ -272,10 +272,10 @@ The applied tax has a few helpful methods:
 
 * **`getDetails($withActions = true)`**:
     - Description: Retrieve all details information of applied tax as Laravel Collection.
-    - Return: object (Jackiedo\Cart\Details)
+    - Return: object (`Jackiedo\Cart\Details`)
 * **`getCart()`**:
     - Description: Retrieve the cart that this tax belongs to.
-    - Return: object (Jackiedo\Cart\Cart)
+    - Return: object (`Jackiedo\Cart\Cart`)
 * **`getExtraInfo($information = null)`**:
     - Description: Get value of one or some extended informations of this item using "dot" notation like as the Arr::get() helper of Laravel.
     - Return: mixed
@@ -471,6 +471,10 @@ $cart->applyAction([
 ]);
 ```
 
+**Note:**
+- You can apply many different actions to an instance.
+- Always pay attention to the order in which actions are applied to each instance because different orders may change the money amount ​​differently.
+
 #### The available input attributes of the applyAction() method
 You can pass the `applyAction()` method an array of the following keys:
 
@@ -527,6 +531,31 @@ Result of the `applyAction()` method is an object. It contains the attributes th
     - Type: float
 
 Just like added items, these action attributes can also be accessed by the `get()` method or by the corresponding getter. See [here](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#the-attributes-of-added-item).
+
+### Some methods of an applied action
+The added item has a few helpful methods:
+
+* **`getDetails()`**:
+    - Description: Retrieve all details information of action as Laravel Collection.
+    - Return: object (`Jackiedo\Cart\Details`)
+* **`getCart()`**:
+    - Description: Retrieve the cart that this action belongs to.
+    - Return: object (`Jackiedo\Cart\Cart`)
+* **`getParentNode()`**
+    - Description: Get the parent node instance of this action. It will return current cart instance if action is applied to the cart or return item instance if this action is applied to the item.
+    - Return: object (`Jackiedo\Cart\Cart` or `Jackiedo\Cart\Item`)
+* **`getExtraInfo($information = null)`**:
+    - Description: Get value of one or some extended informations of this action using "dot" notation like as the Arr::get() helper of Laravel.
+    - Return: mixed
+    - Example: `$action->getExtraInfo('date_time.added_at')`
+* **`getRules($rule = null, $default = null)`**:
+    - Description: Get value of one rule of this action using "dot" notation like as the Arr::get() helper of Laravel.
+    - Return: mixed
+    - Example: `$action->getRules('min_amount')`
+* **`getOriginal($attribute = null)`**:
+    - Description: Get the original attribute value of this action.
+    - Return: mixed
+    - Example: `$action->getOriginal('price')`
 
 ## Eloquent model association
 A special feature of Laravel Cart is association an Eloquent model with the cart item in the cart. Let's say you have a `Product` model in your application. With this feature, you can tell the cart that an item in the cart, is associated to a instance `Product` model. That way, you can access your instance of model right from instance of the cart item!

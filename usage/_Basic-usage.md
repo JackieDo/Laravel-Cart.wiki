@@ -377,6 +377,8 @@ $quantity  = $cartItem->getQuantity();
 $extraInfo = $cartItem->getExtraInfo();
 ```
 
+**Note:** The `hash` attribute is used to identify the different items in the cart. This information is made up of the `id`, `price`, and `options` attributes. This means that you can add the same item with same `id`, but with different `prices` or `options` attributes.
+
 ### Some methods of added item
 The added item has a few helpful methods:
 
@@ -398,8 +400,6 @@ The added item has a few helpful methods:
     - Description: Get the original attribute value of this item.
     - Return: mixed
     - Example: `$cartItem->getOriginal('price')`
-
-**Note:** The `hash` attribute is used to identify the different items in the cart. This information is made up of the `id`, `price`, and `options` attributes. This means that you can add the same item with same `id`, but with different `prices` or `options` attributes.
 
 ### Get details information of the item
 **Syntax:**
