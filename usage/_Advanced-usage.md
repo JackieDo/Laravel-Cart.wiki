@@ -557,6 +557,9 @@ The added item has a few helpful methods:
     - Return: mixed
     - Example: `$action->getOriginal('value')`
 
+#### Set rules for action
+This section is being edited, please comback later.
+
 #### Get details information of the action
 **Method syntax:**
 
