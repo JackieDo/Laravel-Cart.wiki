@@ -555,7 +555,7 @@ The added item has a few helpful methods:
 * **`getOriginal($attribute = null)`**:
     - Description: Get the original attribute value of this action.
     - Return: mixed
-    - Example: `$action->getOriginal('price')`
+    - Example: `$action->getOriginal('value')`
 
 ## Eloquent model association
 A special feature of Laravel Cart is association an Eloquent model with the cart item in the cart. Let's say you have a `Product` model in your application. With this feature, you can tell the cart that an item in the cart, is associated to a instance `Product` model. That way, you can access your instance of model right from instance of the cart item!
