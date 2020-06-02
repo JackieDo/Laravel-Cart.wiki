@@ -379,10 +379,10 @@ The added item has a few helpful methods:
 
 * **`getDetails($withActions = true)`**:
     - Description: Retrieve all details information of added item as Laravel Collection.
-    - Return: object (Jackiedo\Cart\Details)
+    - Return: object (`Jackiedo\Cart\Details`)
 * **`getCart()`**:
     - Description: Retrieve the cart that this item belongs to.
-    - Return: object (Jackiedo\Cart\Cart)
+    - Return: object (`Jackiedo\Cart\Cart`)
 * **`getExtraInfo($information = null)`**:
     - Description: Get value of one or some extended informations of this item using "dot" notation like as the Arr::get() helper of Laravel.
     - Return: mixed
