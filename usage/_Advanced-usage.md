@@ -924,25 +924,25 @@ print_r($cart->sumActionsAmount()); // Will output -40
 - One action may disable another.
 - One action may be disabled by another action.
 
-* The **`allow_others_disable`** rule:
-    - Type: boolean
-    - Available values: true | false
+##### The `allow_others_disable` rule
+- Type: boolean
+- Available values: true | false
 
 If you set this rule to true, the activation status of the action may be changed by another action even though the `enable` rule is true. If you don't want this to happen, set the value to false.
 
-* The **`disable_others`** rule:
+##### The `disable_others` rule:
 This section is being edited, please comback later.
 
-* The **`include_calculations`** rule:
+##### The `include_calculations` rule:
 This section is being edited, please comback later.
 
-* The **`max_amount`** rule:
+##### The `max_amount` rule:
 This section is being edited, please comback later.
 
-* The **`min_amount`** rule:
+##### The `min_amount` rule:
 This section is being edited, please comback later.
 
-* The **`taxable`** rule:
+##### The `taxable` rule:
 This section is being edited, please comback later.
 
 ## Eloquent model association
