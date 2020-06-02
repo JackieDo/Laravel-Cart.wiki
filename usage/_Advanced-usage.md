@@ -1003,7 +1003,65 @@ print_r($cart->sumActionsAmount()); // Will output -20
 - Type: null | string
 - Available values: null | 'previous_actions' | 'same_group_previous_actions' | 'previous_groups'
 
-This section is being edited, please comback later.
+This rule allows to includes the calculation of one or more actions into the target before the calculation for this action. Depending on the value of the rule, we determine which calculation of the action will be included in the target.
+
+- `null`: Always calculate based on the target.
+- `previous_actions`: Calculation after adding the calculation of pre-applied actions to the target, irrespective of group.
+- `same_group_previous_actions`: Calculation after adding the calculation of pre-applied actions to the target if they are in the same group as this one.
+- `previous_groups`: Calculation after adding the calculation of pre-applied actions to the target if they are in the group before this action group.
+
+**Example:**
+
+```php
+$cart = Cart::name('shopping');
+$item = $cart->addItem([
+    'id'       => 1,
+    'title'    => 'Example product',
+    'quantity' => 2,
+    'price'    => 200
+]);
+
+$action1 = $cart->applyAction([
+    'group' => 'discount',
+    'id'    => 1,
+    'title' => 'Discount 10%',
+    'value' => '-10%',
+    'rules' => [
+        'enable'               => true,
+        'disable_others'       => null,
+        'include_calculations' => 'previous_actions'
+    ]
+]);
+
+$action2 = $cart->applyAction([
+    'group' => 'discount',
+    'id'    => 2,
+    'title' => 'Discount 10% again',
+    'value' => '-10%',
+    'rules' => [
+        'enable'               => true,
+        'disable_others'       => null,
+        'include_calculations' => 'previous_actions'
+    ]
+]);
+
+$action3 = $cart->applyAction([
+    'group' => 'additional_costs',
+    'id'    => 3,
+    'title' => 'Service charge 10%',
+    'value' => '10%',
+    'rules' => [
+        'enable'               => true,
+        'disable_others'       => null,
+        'include_calculations' => null
+    ]
+]);
+
+print_r($action1->getAmount());     // Will output -40 (-10% of 400)
+print_r($action2->getAmount());     // Will output -36 (-10% of 360)
+print_r($action3->getAmount());     // Will output 40 (10% of 400)
+print_r($cart->sumActionsAmount()); // Will output -36
+```
 
 ##### The `max_amount` rule
 - Type: null | float
