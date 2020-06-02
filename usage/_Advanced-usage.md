@@ -514,7 +514,7 @@ You can pass the `applyAction()` method an array of the following keys:
     - Required: false
     - Default: []
 
-### The attributes of an applied action
+#### The attributes of an applied action
 Result of the `applyAction()` method is an object. It contains the attributes that you passed into the `applyAction()` method and has some other special attributes:
 
 * **`hash`**:
@@ -532,7 +532,7 @@ Result of the `applyAction()` method is an object. It contains the attributes th
 
 Just like added items, these action attributes can also be accessed by the `get()` method or by the corresponding getter. See [here](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#the-attributes-of-added-item).
 
-### Some methods of an applied action
+#### Some methods of an applied action
 The added item has a few helpful methods:
 
 * **`getDetails()`**:
@@ -556,6 +556,134 @@ The added item has a few helpful methods:
     - Description: Get the original attribute value of this action.
     - Return: mixed
     - Example: `$action->getOriginal('value')`
+
+### Check for the existence of an action
+**Method syntax:**
+
+```php
+/**
+ * Determines if the action exists in the actions container by given action hash
+ *
+ * @param  string $actionHash The unique identifier of the action
+ *
+ * @return boolean
+ */
+public function hasAction($actionHash);
+```
+
+### Get the specific applied action
+**Method syntax:**
+
+```php
+/**
+ * Get an action in the actions container
+ *
+ * @param  string $actionHash The unique identifier of the action
+ *
+ * @return Jackiedo\Cart\Action
+ */
+public function getAction($actionHash);
+```
+
+### Update the specific applied tax
+**Method syntax:**
+
+```php
+/**
+ * Update an action in the actions container
+ *
+ * @param  string  $actionHash The unique identifier of the action
+ * @param  array   $attributes The new attributes
+ * @param  boolean $withEvent  Enable firing the event
+ *
+ * @return Jackiedo\Cart\Action|null
+ */
+public function updateAction($actionHash, array $attributes = [], $withEvent = true);
+```
+
+**Note:** You can only update the `title`, `group`, `value`, `rules`, `extra_info` attributes.
+
+### Get some specific applied actions
+**Method syntax:**
+
+```php
+/**
+ * Get all actions in the actions container that match the given filter
+ *
+ * @param  mixed   $filter    Search filter
+ * @param  boolean $complyAll Indicates that the results returned must satisfy
+ *                            all the conditions of the filter at the same time
+ *                            or that only parts of the filter.
+ *
+ * @return array
+ */
+public function getActions($filter = null, $complyAll = true);
+```
+
+**Note:** This method works relatively similar to the `getItems()` method. You can refer to [here](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#get-some-specific-cart-items).
+
+### Count the number of applied actions
+**Method syntax:**
+
+```php
+/**
+ * Count all actions in the actions container that match the given filter
+ *
+ * @param  mixed   $filter    Search filter
+ * @param  boolean $complyAll Indicates that the results returned must satisfy
+ *                            all the conditions of the filter at the same time
+ *                            or that only parts of the filter.
+ *
+ * @return integer
+ */
+public function countActions($filter = null, $complyAll = true);
+```
+
+### Remove the specific applied action
+**Method syntax:**
+
+```php
+/**
+ * Remove an action from the actions container
+ *
+ * @param  string  $actionHash The unique identifier of the action
+ * @param  boolean $withEvent  Enable firing the event
+ *
+ * @return $this
+ */
+public function removeAction($actionHash, $withEvent = true);
+```
+
+### Remove all applied actions
+**Method syntax:**
+
+```php
+/**
+ * Remove all actions from the actions container
+ *
+ * @param  boolean $withEvent Enable firing the event
+ *
+ * @return $this
+ */
+public function clearActions($withEvent = true);
+```
+
+### Sum amount of all applied actions
+**Method syntax:**
+
+```php
+/**
+ * Calculate the sum of action amounts in the actions container that match the given filter
+ *
+ * @param  mixed   $filter    Search filter
+ * @param  boolean $complyAll Indicates that the results returned must satisfy
+ *                            all the conditions of the filter at the same time
+ *                            or that only parts of the filter.
+ *
+ * @return float
+ */
+public function sumActionsAmount($filter = null, $complyAll = true);
+```
 
 ## Eloquent model association
 A special feature of Laravel Cart is association an Eloquent model with the cart item in the cart. Let's say you have a `Product` model in your application. With this feature, you can tell the cart that an item in the cart, is associated to a instance `Product` model. That way, you can access your instance of model right from instance of the cart item!
