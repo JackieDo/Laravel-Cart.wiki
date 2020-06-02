@@ -882,7 +882,7 @@ This attribute is set as an array of rules. Available rules are `enable`, `taxab
 
 * The **`enable`** rule:
     - Type: boolean
-    - Available value: true | false
+    - Available values: true | false
 
 This rule allows us to enable or disable the current action. It is more useful than having to add or delete actions repeatedly, which will change the order of action. The amount of an action is only calculated when that action is enabled.
 
@@ -926,7 +926,7 @@ print_r($cart->sumActionsAmount()); // Will output -40
 
 * The **`allow_others_disable`** rule:
     - Type: boolean
-    - Available value: true | false
+    - Available values: true | false
 
 If you set this rule to true, the activation status of the action may be changed by another action even though the `enable` rule is true. If you don't want this to happen, set the value to false.
 
