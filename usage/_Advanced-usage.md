@@ -558,7 +558,7 @@ The added item has a few helpful methods:
     - Example: `$action->getOriginal('value')`
 
 #### Get details information of the action
-**Method syntax**
+**Method syntax:**
 
 ```php
 /**
