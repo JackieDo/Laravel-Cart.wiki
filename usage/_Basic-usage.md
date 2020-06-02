@@ -10,9 +10,14 @@ use Jackiedo\Cart\Facades\Cart;
 
 class YourClass
 {
-...
-    $variable = Cart::doSomething();
-...
+// ...
+    public function yourMethod()
+    {
+        // ...
+        $variable = Cart::doSomething();
+        // ...
+    }
+// ...
 }
 ```
 
@@ -46,9 +51,9 @@ class TestCartController extends Controller {
 
     public function addItem()
     {
-        ...
+        // ...
         $cartItem = $this->cart->name('shopping')->addItem([
-            ...
+            // ...
         ]);
     }
 }
@@ -92,7 +97,6 @@ Cart::name('recently_viewed')->doSomething();
 
 // Go back to work with `shopping` cart
 Cart::name('shopping')->doSomething();
-...
 ```
 
 **Note:**
@@ -124,7 +128,6 @@ Cart::name('wishlist')->doSomething();
 
 // get current cart name
 $currentCartName = Cart::getName(); // wishlist
-...
 ```
 
 ## The cart instances
@@ -185,7 +188,7 @@ return $cart2 === $cart3 ? 'True' : 'False';
 - Using the `newInstance()` method is like having two people using two baskets or even using the same baskets in the supermarket.
 
 ## Use cart for commercial purposes or not
-Whenever creating a cart, it can be used for commercial purposes or not. That depends on whether the cart name is listed in the `none_commercial_carts` setting in the configuration file (see [here](https://github.com/JackieDo/Laravel-Cart/wiki/Install-and-Config#none-commercial-carts)). Non-commercial carts are the carts have no information regarding money. This means that these carts only record the existence of the added items, the information of quantity, price ... will always be 0.
+Whenever creating a cart, it can be used for commercial purposes or not. That depends on whether the cart name is listed in the `none_commercial_carts` setting in the configuration file (see [here](https://github.com/JackieDo/Laravel-Cart/wiki/Install-and-Config#none-commercial-carts)). Non-commercial carts are the carts have no information regarding money. This means that these carts only record the existence of the added items, the information of quantity, price... will always be 0.
 
 You can also set this status in your code with the following syntax:
 
@@ -413,7 +416,7 @@ The added item has a few helpful methods:
 getDetails($withActions = true);
 ```
 
-The above method allows you to have a complete overview of all information of the added item. The result of this method is a Laravel Collection. All attributes of the item will be copied into the keys of this Collection. It is really useful for sending asynchronous data (such as working with ajax ...), because you can easily convert it into a JSON format.
+The above method allows you to have a complete overview of all information of the added item. The result of this method is a Laravel Collection. All attributes of the item will be copied into the keys of this Collection. It is really useful for sending asynchronous data (such as working with ajax...), because you can easily convert it into a JSON format.
 
 However, the number of keys in this Collection is not the same for every item, it depends on whether this item belongs to a commercial cart or not. By default, this Collection always has the `hash`, `associated_class`, `id`, `title`, `extra_info` keys. And if this item belongs to is a commercial cart, this Collection will has additional keys `quantity`, `price`, `taxable`, `total_price`, `actions_count`, `actions_amount`, `subtotal`, `options`, `applied_actions` as well as as the item's attributes.
 
@@ -438,7 +441,7 @@ Cart::updateItem($itemHash, $attributes = [], $withEvent = true);
 ```php
 $cart = Cart::name('shopping');
 $item = $cart->addItem([
-    ...
+    // ...
 ]);
 
 $updatedItem = $cart->updateItem($item->getHash(), [
@@ -677,7 +680,7 @@ Cart::getTotal();
 Cart::getDetails($withItems = true, $withActions = true, $withTaxes = true);
 ```
 
-Like the item's `getDetails()` method, the above method allows you to have a complete overview of the information of the cart. This method returns a Laravel Collection, it is really useful for sending asynchronous data (such as working with ajax ...), because you can easily convert it into a JSON format.
+Like the item's `getDetails()` method, the above method allows you to have a complete overview of the information of the cart. This method returns a Laravel Collection, it is really useful for sending asynchronous data (such as working with ajax...), because you can easily convert it into a JSON format.
 
 In addition, when you return the result of this method in the Laravel Controller, it is also automatically converted into JSON. Therefore, if your browser has a built-in extension for JSON parsing, you can quickly capture the details of the cart.
 
@@ -703,11 +706,11 @@ class TestCartController extends Controller {
 
     public function addItemUsingAjax($productId)
     {
-        ...
+        // ...
         $cartItem = $this->cart->addItem([
-            ...
+            // ...
         ]);
-        ...
+        // ...
 
         return $this->cart->getDetails()->toJson();
     }

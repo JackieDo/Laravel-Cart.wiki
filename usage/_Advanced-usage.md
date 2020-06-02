@@ -445,8 +445,7 @@ use Jackiedo\Cart\Traits\CanUseCart;     // Trait
 
 class YourEloquent extends Model implements UseCartable {
     use CanUseCart;
-
-    ...
+    // ...
 }
 
 ```
@@ -465,7 +464,7 @@ If your model implemented the UseCartable interface and you uses your model to a
  */
 Cart::addItem([
     'model' => $yourEloquent,
-    ...
+    // ...
 ]);
 ```
 
@@ -531,8 +530,7 @@ class YourEloquent extends Model implements UseCartable {
 
     protected $cartTitleField = 'name';        // Your correctly field for product's title
     protected $cartPriceField = 'unit_price';  // Your correctly field for product's price
-
-    ...
+    // ...
 }
 
 ```
