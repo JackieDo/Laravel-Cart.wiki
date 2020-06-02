@@ -20,7 +20,7 @@ So you have 4 cart and the `shop_1`,` shop_2` and `shop_3` carts have been group
 - You can create a group with multi levels. Example: `shopping.shop.id_shop_1`, `shopping.shop.id_shop_2`... As such, you will have the `shop` group put under the` shopping` group.
 
 ### Check if the current cart has been grouped
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -28,11 +28,11 @@ So you have 4 cart and the `shop_1`,` shop_2` and `shop_3` carts have been group
  *
  * @return boolean
  */
-Cart::hasBeenGrouped();
+public function hasBeenGrouped();
 ```
 
 ### Get the group name of any cart
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -40,11 +40,11 @@ Cart::hasBeenGrouped();
  *
  * @return string
  */
-Cart::getGroupName();
+public function getGroupName();
 ```
 
 ### Check if the cart belongs to a specific group
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -54,11 +54,11 @@ Cart::getGroupName();
  *
  * @return boolean
  */
-Cart::isInGroup($groupName);
+public function isInGroup($groupName);
 ```
 
 ### Get details information of the group
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -72,11 +72,11 @@ Cart::isInGroup($groupName);
  *
  * @return Jackiedo\Cart\Details
  */
-Cart::getGroupDetails($groupName = null, $withCartsHaveNoItems = false, $withItems = true, $withActions = true, $withTaxes = true);
+public function getGroupDetails($groupName = null, $withCartsHaveNoItems = false, $withItems = true, $withActions = true, $withTaxes = true);
 ```
 
 ### Set the extended information for the group
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -89,13 +89,13 @@ Cart::getGroupDetails($groupName = null, $withCartsHaveNoItems = false, $withIte
  *
  * @return $this
  */
-Cart::setGroupExtraInfo($groupName, $information, $value = null);
+public function setGroupExtraInfo($groupName, $information, $value = null);
 ```
 
 **Note:** If the `$groupName` parameter is not passed, the details of the parent group of current cart will be returned.
 
 ### Get the extended information of the group
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -108,11 +108,11 @@ Cart::setGroupExtraInfo($groupName, $information, $value = null);
  *
  * @return mixed
  */
-Cart::getGroupExtraInfo($groupName, $information = null, $default = null);
+public function getGroupExtraInfo($groupName, $information = null, $default = null);
 ```
 
 ### Remove the extended information of the group
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -124,7 +124,7 @@ Cart::getGroupExtraInfo($groupName, $information = null, $default = null);
  *
  * @return $this
  */
-Cart::removeGroupExtraInfo($groupName, $information = null);
+public function removeGroupExtraInfo($groupName, $information = null);
 ```
 
 ## Working with Details Collection
@@ -182,7 +182,7 @@ You can also decide whether each cart uses this taxing system with the following
  *
  * @return $this
  */
-Cart::useBuiltinTax($status = true);
+public function useBuiltinTax($status = true);
 ```
 
 **Note:**
@@ -198,8 +198,8 @@ The built-in tax system of Laravel Cart calculates the tax amount through 2 step
 - Step 3: Calculates the total taxable amount by sum the amounts in steps 1 and 2.
 - Step 4: Calculates the tax amount based on the tax rate and the total taxable amount.
 
-### Apply a tax to the cart
-**Syntax:**
+### Apply a tax
+**Method syntax:**
 
 ```php
 /**
@@ -210,7 +210,7 @@ The built-in tax system of Laravel Cart calculates the tax amount through 2 step
  *
  * @return Jackiedo\Cart\Tax|null
  */
-Cart::applyTax(array $attributes = [], $withEvent = true)
+public function applyTax(array $attributes = [], $withEvent = true)
 ```
 
 **Example:**
@@ -285,8 +285,8 @@ The applied tax has a few helpful methods:
     - Return: mixed
     - Example: `$tax->getOriginal('rate')`
 
-### Get details information of the tax
-**Syntax:**
+#### Get details information of the tax
+**Method syntax:**
 
 ```php
 /**
@@ -294,13 +294,13 @@ The applied tax has a few helpful methods:
  *
  * @return Jackiedo\Cart\Details
  */
-getDetails();
+public function getDetails();
 ```
 
 The result of this method always has the `hash`, `id`, `title`, `rate`, `amount` and `extra_info` keys.
 
-### Check for the existence of a tax in the cart
-**Syntax:**
+### Check for the existence of a tax
+**Method syntax:**
 
 ```php
 /**
@@ -310,11 +310,11 @@ The result of this method always has the `hash`, `id`, `title`, `rate`, `amount`
  *
  * @return boolean
  */
-Cart::hasTax($taxHash);
+public function hasTax($taxHash);
 ```
 
 ### Get the specific applied tax
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -324,11 +324,11 @@ Cart::hasTax($taxHash);
  *
  * @return Jackiedo\Cart\Tax
  */
-Cart::getTax($taxHash);
+public function getTax($taxHash);
 ```
 
 ### Update the specific applied tax
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -340,13 +340,13 @@ Cart::getTax($taxHash);
  *
  * @return Jackiedo\Cart\Tax|null
  */
-Cart::updateTax($taxHash, array $attributes = [], $withEvent = true);
+public function updateTax($taxHash, array $attributes = [], $withEvent = true);
 ```
 
 **Note:** You can only update the `title`, `rate`, `extra_info` attributes.
 
-### Get some specific taxes in the cart
-***Syntax:***
+### Get some specific applied taxes
+**Method syntax:**
 
 ```php
 /**
@@ -359,13 +359,13 @@ Cart::updateTax($taxHash, array $attributes = [], $withEvent = true);
  *
  * @return array
  */
-Cart::getTaxes($filter = null, $complyAll = true);
+public function getTaxes($filter = null, $complyAll = true);
 ```
 
 This method works relatively similar to the `getItems()` method. You can refer to [here](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#get-some-specific-cart-items)
 
-### Count the number of taxes in the cart
-**Syntax:**
+### Count the number of applied taxes
+**Method syntax:**
 
 ```php
 /**
@@ -378,11 +378,11 @@ This method works relatively similar to the `getItems()` method. You can refer t
  *
  * @return integer
  */
-Cart::countTaxes($filter = null, $complyAll = true);
+public function countTaxes($filter = null, $complyAll = true);
 ```
 
 ### Remove the specific applied tax
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -393,11 +393,11 @@ Cart::countTaxes($filter = null, $complyAll = true);
  *
  * @return $this
  */
-Cart::removeTax($taxHash, $withEvent = true);
+public function removeTax($taxHash, $withEvent = true);
 ```
 
 ### Remove all applied taxes
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -407,11 +407,11 @@ Cart::removeTax($taxHash, $withEvent = true);
  *
  * @return $this
  */
-Cart::clearTaxes($withEvent = true);
+public function clearTaxes($withEvent = true);
 ```
 
-### Get total taxable amount of the cart
-**Syntax:**
+### Get total taxable amount
+**Method syntax:**
 
 ```php
 /**
@@ -419,7 +419,7 @@ Cart::clearTaxes($withEvent = true);
  *
  * @return float
  */
-Cart::getTaxableAmount();
+public function getTaxableAmount();
 ```
 
 **Note:** Refer to the tax calculation method [here](#tax-calculation-method-of-the-taxing-system)
@@ -442,7 +442,7 @@ Actions help us to change the money amount of the cart such as discounts, taxes,
  *
  * @return Jackiedo\Cart\Action|null
  */
-applyAction(array $attributes = [], $withEvent = true);
+public function applyAction(array $attributes = [], $withEvent = true);
 ```
 
 **Example:**
@@ -556,6 +556,30 @@ The added item has a few helpful methods:
     - Description: Get the original attribute value of this action.
     - Return: mixed
     - Example: `$action->getOriginal('value')`
+
+#### Get details information of the action
+**Method syntax**
+
+```php
+/**
+ * Get details of the action as a collection
+ *
+ * @return Jackiedo\Cart\Details
+ */
+public function getDetails();
+```
+
+**Example:**
+
+```php
+$action = $item->applyAction([
+    // ...
+]);
+
+return $action->getDetails();
+```
+
+**Note:** The result of this method always has the `hash`, `group`, `id`, `title`, `target`, `value`, `rules`, `enabled`, `amount` and `extra_info` keys. And, if the cart that this action belongs to enabled built-in taxing system, the result will has the `taxable` key.
 
 ### Check for the existence of an action
 **Method syntax:**
