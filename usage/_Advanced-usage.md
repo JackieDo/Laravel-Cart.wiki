@@ -581,6 +581,22 @@ return $action->getDetails();
 
 **Note:** The result of this method always has the `hash`, `group`, `id`, `title`, `target`, `value`, `rules`, `enabled`, `amount` and `extra_info` keys. And, if the cart that this action belongs to enabled built-in taxing system, the result will has the `taxable` key.
 
+### Update the specific applied tax
+**Method syntax:**
+
+```php
+/**
+ * Update an action in the actions container
+ *
+ * @param  string  $actionHash The unique identifier of the action
+ * @param  array   $attributes The new attributes
+ * @param  boolean $withEvent  Enable firing the event
+ *
+ * @return Jackiedo\Cart\Action|null
+ */
+public function updateAction($actionHash, array $attributes = [], $withEvent = true);
+```
+
 ### Check for the existence of an action
 **Method syntax:**
 
@@ -607,22 +623,6 @@ public function hasAction($actionHash);
  * @return Jackiedo\Cart\Action
  */
 public function getAction($actionHash);
-```
-
-### Update the specific applied tax
-**Method syntax:**
-
-```php
-/**
- * Update an action in the actions container
- *
- * @param  string  $actionHash The unique identifier of the action
- * @param  array   $attributes The new attributes
- * @param  boolean $withEvent  Enable firing the event
- *
- * @return Jackiedo\Cart\Action|null
- */
-public function updateAction($actionHash, array $attributes = [], $withEvent = true);
 ```
 
 **Note:** You can only update the `title`, `group`, `value`, `rules`, `extra_info` attributes.
@@ -709,8 +709,173 @@ public function clearActions($withEvent = true);
 public function sumActionsAmount($filter = null, $complyAll = true);
 ```
 
-### Control the calculation method of the action
-This section is being edited, please comback later.
+### Handling the calculation method of the action
+To do this, you need to know that each action has three information affecting the calculation method. Which is the `target` attribute, the `rules` attribute and the order of applying. We will go find out each information.
+
+#### The target attribute of action
+Available values of the target attribute are `items_subtotal`, `total_price` and `price`.
+
+If the action is applied to the cart, this attribute will always be set to `items_subtotal`, you don't need to change it. But if the action is applied to the item, you have the choice to set the value of this attribute to `total_price` or` price`.
+
+**Example 1 - Apply action to the cart - Value is float type:**
+
+```php
+$cart = Cart::name('shopping');
+
+$item1 = $cart->addItem([
+    'id'       => 1,
+    'title'    => 'Example title 1',
+    'quantity' => 2,
+    'price'    => 200
+]);
+
+$item2 = $cart->addItem([
+    'id'       => 2,
+    'title'    => 'Example title 2',
+    'quantity' => 2,
+    'price'    => 200
+]);
+
+$action = $cart->applyAction([
+    'id'    => 1,
+    'title' => 'Discount 10$',
+    'value' => -10
+]);
+
+print_r($action->getAmount());      // Will output -10
+
+print_r($cart->getItemsSubtotal()); // Will output 800
+print_r($cart->sumActionsAmount()); // Will output -10
+print_r($cart->getSubtotal());      // Will output 790
+```
+
+**Example 1 - Apply action to the cart - Value is percentage:**
+
+```php
+$cart = Cart::name('shopping');
+
+$item1 = $cart->addItem([
+    'id'       => 1,
+    'title'    => 'Example title 1',
+    'quantity' => 2,
+    'price'    => 200
+]);
+
+$item2 = $cart->addItem([
+    'id'       => 2,
+    'title'    => 'Example title 2',
+    'quantity' => 2,
+    'price'    => 200
+]);
+
+$action = $cart->applyAction([
+    'id'    => 1,
+    'title' => 'Discount 10%',
+    'value' => '-10%'
+]);
+
+print_r($action->getAmount());      // Will output -80
+
+print_r($cart->getItemsSubtotal()); // Will output 800
+print_r($cart->sumActionsAmount()); // Will output -80
+print_r($cart->getSubtotal());      // Will output 720
+```
+
+**Example 3 - Apply action to the item - Value is float type:**
+
+```php
+$cart = Cart::name('shopping');
+
+$item1 = $cart->addItem([
+    'id'       => 1,
+    'title'    => 'Example title 1',
+    'quantity' => 2,
+    'price'    => 200
+]);
+
+$action1 = $item1->applyAction([
+    'id'     => 1,
+    'title'  => 'Discount 10$',
+    'value'  => -10,
+    'target' => 'total_price'
+]);
+
+$item2 = $cart->addItem([
+    'id'       => 2,
+    'title'    => 'Example title 2',
+    'quantity' => 2,
+    'price'    => 200
+]);
+
+$action2 = $item2->applyAction([
+    'id'     => 1,
+    'title'  => 'Discount 10$',
+    'value'  => -10,
+    'target' => 'price'
+]);
+
+print_r($action1->getAmount());      // Will output -10
+print_r($item1->getTotalPrice());    // Will output 400
+print_r($item1->sumActionsAmount()); // Will output -10
+print($item1->getSubtotal());        // Will output 390
+
+print_r($action2->getAmount());      // Will output -20
+print_r($item2->getTotalPrice());    // Will output 400
+print_r($item2->sumActionsAmount()); // Will output -20
+print($item2->getSubtotal());        // Will output 380
+
+print_r($cart->getItemsSubtotal());  // Will output 770
+print_r($cart->sumActionsAmount());  // Will output 0
+print_r($cart->getSubtotal());       // Will output 770
+```
+
+**Example 4 - Apply action to the item - Value is percentage:**
+
+```php
+$cart = Cart::name('shopping');
+
+$item1 = $cart->addItem([
+    'id'       => 1,
+    'title'    => 'Example title 1',
+    'quantity' => 2,
+    'price'    => 200
+]);
+
+$action1 = $item1->applyAction([
+    'id'     => 1,
+    'title'  => 'Discount 10%',
+    'value'  => '-10%',
+    'target' => 'total_price'
+]);
+
+$item2 = $cart->addItem([
+    'id'       => 2,
+    'title'    => 'Example title 2',
+    'quantity' => 2,
+    'price'    => 200
+]);
+
+$action2 = $item2->applyAction([
+    'id'     => 1,
+    'title'  => 'Discount 10%',
+    'value'  => '-10%',
+    'target' => 'price'
+]);
+
+print_r($action1->getAmount());      // Will output -40
+print_r($item1->getTotalPrice());    // Will output 400
+print_r($item1->sumActionsAmount()); // Will output -40
+print($item1->getSubtotal());        // Will output 360
+
+print_r($action2->getAmount());      // Will output -40
+print_r($item2->getTotalPrice());    // Will output 400
+print_r($item2->sumActionsAmount()); // Will output -40
+print($item2->getSubtotal());        // Will output 360
+
+print_r($cart->getItemsSubtotal());  // Will output 720
+print_r($cart->sumActionsAmount());  // Will output 0
+print_r($cart->getSubtotal());       // Will output 720
+```
 
 ## Eloquent model association
 A special feature of Laravel Cart is association an Eloquent model with the cart item in the cart. Let's say you have a `Product` model in your application. With this feature, you can tell the cart that an item in the cart, is associated to a instance `Product` model. That way, you can access your instance of model right from instance of the cart item!
