@@ -883,7 +883,7 @@ This attribute is set as an array of rules. Available rules are `enable`, `taxab
 ##### The `enable` rule
 | Type    | Available values |
 | ------- | ---------------- |
-| boolean | true | false     |
+| boolean | true / false     |
 
 - Type: boolean
 - Available values: true | false
