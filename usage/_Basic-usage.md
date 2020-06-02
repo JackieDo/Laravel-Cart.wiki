@@ -63,7 +63,7 @@ class TestCartController extends Controller {
 ### Identify cart to work by name
 Laravel Cart supports working with multiple carts. This is useful for using different carts for different management purposes, such as shopping cart, recently viewed, compared items... So, to be able to distinguish between the shopping carts, use the following syntax to specify the cart you need to work with:
 
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -73,7 +73,7 @@ Laravel Cart supports working with multiple carts. This is useful for using diff
  *
  * @return Jackiedo\Cart\Cart
  */
-$cart = Cart::name($name);
+public function name($name);
 ```
 
 **Example:**
@@ -105,7 +105,7 @@ Cart::name('shopping')->doSomething();
 ### Get the name of current cart
 Whenever you need to know the name of the current cart, you use the following syntax:
 
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -113,7 +113,7 @@ Whenever you need to know the name of the current cart, you use the following sy
  *
  * @return string
  */
-$name = Cart::getName();
+public function getName();
 ```
 
 **Example:**
@@ -198,7 +198,7 @@ You can also set this status in your code with the following syntax:
  * @param  boolean $status
  * @return Jackiedo\Cart\Cart
  */
-Cart::useForCommercial($status = true);
+public function useForCommercial($status = true);
 ```
 
 **Example:**
@@ -218,7 +218,7 @@ $recentlyViewed->doSomething();
 ## Add an item to cart
 Adding an item to the cart is really simple, you just use the `addItem()` method, with the following syntax:
 
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -229,7 +229,7 @@ Adding an item to the cart is really simple, you just use the `addItem()` method
  *
  * @return Jackiedo\Cart\Item|null
  */
-Cart::addItem(array $attributes = [], $withEvent = true)
+public function addItem(array $attributes = [], $withEvent = true)
 ```
 
 **Example:**
@@ -341,7 +341,7 @@ The attributes of an added item can be accessed using the `get()` method with th
  *
  * @return mixed
  */
-get($attribute, $default = null);
+public function get($attribute, $default = null);
 ```
 
 **Example:**
@@ -358,11 +358,6 @@ $extraInfo = $cartItem->get('extra_info');
 The attributes of an added item can also be accessed using a corresponding getter (called by the get prefix and attribute name in camel case) with the following syntax:
 
 ```php
-/**
- * Get value of attribute
- *
- * @return mixed
- */
 getAttributeNameInCamelCase();
 ```
 
@@ -402,7 +397,7 @@ The added item has a few helpful methods:
     - Example: `$cartItem->getOriginal('price')`
 
 ### Get details information of the item
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -412,7 +407,7 @@ The added item has a few helpful methods:
  *
  * @return Jackiedo\Cart\Details
  */
-getDetails($withActions = true);
+public function getDetails($withActions = true);
 ```
 
 The above method allows you to have a complete overview of all information of the added item. The result of this method is a Laravel Collection. All attributes of the item will be copied into the keys of this Collection. It is really useful for sending asynchronous data (such as working with ajax...), because you can easily convert it into a JSON format.
@@ -420,7 +415,7 @@ The above method allows you to have a complete overview of all information of th
 However, the number of keys in this Collection is not the same for every item, it depends on whether this item belongs to a commercial cart or not. By default, this Collection always has the `hash`, `associated_class`, `id`, `title`, `extra_info` keys. And if this item belongs to is a commercial cart, this Collection will has additional keys `quantity`, `price`, `taxable`, `total_price`, `actions_count`, `actions_amount`, `subtotal`, `options`, `applied_actions` as well as as the item's attributes.
 
 ## Update the specific cart item
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -432,7 +427,7 @@ However, the number of keys in this Collection is not the same for every item, i
  *
  * @return Jackiedo\Cart\Item|null
  */
-Cart::updateItem($itemHash, $attributes = [], $withEvent = true);
+public function updateItem($itemHash, $attributes = [], $withEvent = true);
 ```
 
 **Example:**
@@ -456,7 +451,7 @@ $updatedItem = $cart->updateItem($item->getHash(), [
 - If you update one of the `price` and `options` attributes, the `hash` attribute will be changed.
 
 ## Check for the existence of an item in the cart
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -466,11 +461,11 @@ $updatedItem = $cart->updateItem($item->getHash(), [
  *
  * @return boolean
  */
-Cart::hasItem($itemHash);
+public function hasItem($itemHash);
 ```
 
 ## Get the specific cart item
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -480,12 +475,12 @@ Cart::hasItem($itemHash);
  *
  * @return Jackiedo\Cart\Item
  */
-Cart::getItem($itemHash);
+public function getItem($itemHash);
 ```
 
 ## Get some specific cart items
 ### Get all items in the cart
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -493,7 +488,7 @@ Cart::getItem($itemHash);
  *
  * @return array
  */
-Cart::getItems();
+public function getItems();
 ```
 
 **Example:**
@@ -511,7 +506,7 @@ foreach ($items as $hash => $item) {
 ```
 
 ### Get some items using a set of hashes
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -521,7 +516,7 @@ foreach ($items as $hash => $item) {
  *
  * @return array
  */
-Cart::getItems(array $aSetOfHashes);
+public function getItems(array $aSetOfHashes);
 ```
 
 **Example:**
@@ -534,7 +529,7 @@ $matchedItems = Cart::name('shopping')->getItems([
 ```
 
 ### Get some items using a filter
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -547,7 +542,7 @@ $matchedItems = Cart::name('shopping')->getItems([
  *
  * @return array
  */
-Cart::getItems($filter, $complyAll = true);
+public function getItems($filter, $complyAll = true);
 ```
 
 **Note:** The `$complyAll` parameter used to indicates that the results returned must satisfy all the conditions of the filter at the same time or that only parts of the filter.
@@ -585,7 +580,7 @@ $items = Cart::name('shopping')->getItems(function($item) {
 ```
 
 ## Remove the specific cart item
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -596,11 +591,11 @@ $items = Cart::name('shopping')->getItems(function($item) {
  *
  * @return Jackiedo\Cart\Cart
  */
-Cart::removeItem($itemHash, $withEvent = true);
+public function removeItem($itemHash, $withEvent = true);
 ```
 
 ## Remove all cart items
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -610,11 +605,11 @@ Cart::removeItem($itemHash, $withEvent = true);
  *
  * @return Jackiedo\Cart\Cart
  */
-Cart::clearItems($withEvent = true);
+public function clearItems($withEvent = true);
 ```
 
 ## Count the number of items in the cart
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -627,13 +622,13 @@ Cart::clearItems($withEvent = true);
  *
  * @return integer
  */
-Cart::countItems($filter = null, $complyAll = true);
+public function countItems($filter = null, $complyAll = true);
 ```
 
 **Note:** The `$filter` and `$complyAll` parameters are used in the same way as the `getItems()` method.
 
 ## Sum the quantities of items in the cart
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -646,13 +641,13 @@ Cart::countItems($filter = null, $complyAll = true);
  *
  * @return integer
  */
-Cart::sumItemsQuantity($filter = null, $complyAll = true);
+public function sumItemsQuantity($filter = null, $complyAll = true);
 ```
 
 **Note:** The `$filter` and `$complyAll` parameters are used in the same way as the `getItems()` method.
 
 ## Get the total amount of the cart
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -660,11 +655,11 @@ Cart::sumItemsQuantity($filter = null, $complyAll = true);
  *
  * @return float
  */
-Cart::getTotal();
+public function getTotal();
 ```
 
 ## Get details information of the cart
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -676,7 +671,7 @@ Cart::getTotal();
  *
  * @return Jackiedo\Cart\Details
  */
-Cart::getDetails($withItems = true, $withActions = true, $withTaxes = true);
+public function getDetails($withItems = true, $withActions = true, $withTaxes = true);
 ```
 
 Like the item's `getDetails()` method, the above method allows you to have a complete overview of the information of the cart. This method returns a Laravel Collection, it is really useful for sending asynchronous data (such as working with ajax...), because you can easily convert it into a JSON format.
@@ -780,7 +775,7 @@ class TestCartController extends Controller {
         * Type: array
 
 ## Set the extended information for the cart
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -792,7 +787,7 @@ class TestCartController extends Controller {
  *
  * @return $this
  */
-Cart::setExtraInfo($information, $value = null);
+public function setExtraInfo($information, $value = null);
 ```
 
 This method works quite similar to Laravel's `Arr::set()` method. The thing is, it returns the current cart. So you can call it continuously. Example:
@@ -820,7 +815,7 @@ $cart->setExtraInfo([
 ```
 
 ## Get the extended information of the cart
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -832,7 +827,7 @@ $cart->setExtraInfo([
  *
  * @return mixed
  */
-Cart::getExtraInfo($information = null, $default = null);
+public function getExtraInfo($information = null, $default = null);
 ```
 
 **Example:**
@@ -848,7 +843,7 @@ $extraInfo = $cart->getExtraInfo();
 ```
 
 ## Remove the extended information of the cart
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -859,7 +854,7 @@ $extraInfo = $cart->getExtraInfo();
  *
  * @return $this
  */
-Cart::removeExtraInfo($information = null);
+public function removeExtraInfo($information = null);
 ```
 
 **Example:**
@@ -879,7 +874,7 @@ $cart->removeExtraInfo();
 ```
 
 ## Destroy the cart
-**Syntax:**
+**Method syntax:**
 
 ```php
 /**
@@ -889,7 +884,7 @@ $cart->removeExtraInfo();
  *
  * @return boolean
  */
-Cart::destroy($withEvent = true);
+public function destroy($withEvent = true);
 ```
 
 This method will remove the current cart from session include added items, applied taxes, applied actions, extended information and configurations of the cart.
