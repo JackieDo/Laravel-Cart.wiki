@@ -713,7 +713,7 @@ public function sumActionsAmount($filter = null, $complyAll = true);
 To do this, you need to know that each action has three information affecting the calculation method. Which is the `target` attribute, the `rules` attribute and the order of applying. We will go find out each information.
 
 #### The target attribute of action
-Available values of the target attribute are `items_subtotal`, `total_price` and `price`.
+This attribute specifies which amount of action will be calculated based on. Available values of this attribute are `items_subtotal`, `total_price` and `price`.
 
 If the action is applied to the cart, this attribute will always be set to `items_subtotal`, you don't need to change it. But if the action is applied to the item, you have the choice to set the value of this attribute to `total_price` or` price`.
 
@@ -878,6 +878,71 @@ print_r($cart->getSubtotal());       // Will output 720
 ```
 
 #### The rules attribute of action
+This attribute is set as an array of rules. Available rules are `enable`, `taxable`, `allow_others_disable`, `disable_others`, `include_calculations`, `max_amount`, `min_amount`.
+
+* The **`enable`** rule:
+    - Type: boolean
+    - Available value: true | false
+
+This rule allows us to enable or disable the current action. It is more useful than having to add or delete actions repeatedly, which will change the order of action. The amount of an action is only calculated when that action is enabled.
+
+**Example:**
+
+```php
+$cart = Cart::name('shopping');
+$item = $cart->addItem([
+    'id'       => 1,
+    'title'    => 'Example product',
+    'quantity' => 2,
+    'price'    => 200
+]);
+
+$action1 = $cart->applyAction([
+    'id'    => 1,
+    'title' => 'Discount 10%',
+    'value' => '-10%',
+    'rules' => [
+        'enable' => false
+    ]
+]);
+
+$action2 = $cart->applyAction([
+    'id'    => 2,
+    'title' => 'Discount 10% again',
+    'value' => '-10%',
+    'rules' => [
+        'enable' => true
+    ]
+]);
+
+print_r($action1->getAmount());     // Will output 0
+print_r($action2->getAmount());     // Will output -40
+print_r($cart->sumActionsAmount()); // Will output -40
+```
+
+**Note:**
+- One action may disable another.
+- One action may be disabled by another action.
+
+* The **`allow_others_disable`** rule:
+    - Type: boolean
+    - Available value: true | false
+
+If you set this rule to true, the activation status of the action may be changed by another action even though the `enable` rule is true. If you don't want this to happen, set the value to false.
+
+* The **`disable_others`** rule:
+This section is being edited, please comback later.
+
+* The **`include_calculations`** rule:
+This section is being edited, please comback later.
+
+* The **`max_amount`** rule:
+This section is being edited, please comback later.
+
+* The **`min_amount`** rule:
+This section is being edited, please comback later.
+
+* The **`taxable`** rule:
 This section is being edited, please comback later.
 
 ## Eloquent model association
