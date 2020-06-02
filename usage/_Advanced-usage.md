@@ -425,7 +425,108 @@ Cart::getTaxableAmount();
 **Note:** Refer to the tax calculation method [here](#tax-calculation-method-of-the-taxing-system)
 
 ## Working with actions
-This section is being edited, please comback later.
+### What is action?
+Actions help us to change the money amount of the cart such as discounts, taxes, shipping costs... Actions can be applied to items or carts.
+
+**Note:** Actions can only be applied when the cart is a commercial cart.
+
+### Apply an action
+**Method syntax:**
+
+```php
+/**
+ * Add an action into the actions container
+ *
+ * @param  array   $attributes The action attributes
+ * @param  boolean $withEvent  Enable firing the event
+ *
+ * @return Jackiedo\Cart\Action|null
+ */
+applyAction(array $attributes = [], $withEvent = true);
+```
+
+**Example:**
+
+```php
+$cart = Cart::name('shopping');
+$item = $cart->addItem([
+    // ...
+]);
+
+$item->applyAction([
+    'group'      => 'Discount',
+    'id'         => 1,
+    'title'      => 'Sale 10%',
+    'value'      => '-10%',
+    'extra_info' => [
+        'description' => 'Winter sale program'
+    ]
+]);
+
+$cart->applyAction([
+    'group' => 'Additional costs',
+    'id'    => 123,
+    'title' => 'Shipping cost',
+    'value' => 20
+]);
+```
+
+#### The available input attributes of the applyAction() method
+You can pass the `applyAction()` method an array of the following keys:
+
+* **`id`**:
+    - Description: Raw id of the action, such as information from the id field in the database.
+    - Type: string | int
+    - Required: true
+    - Default: null
+* **`title`**:
+    - Description: The name of the action.
+    - Type: string
+    - Required: true
+    - Default: null
+* **`group`**:
+    - Description: Grouping for action.
+    - Type: string
+    - Required: false
+    - Default: 'unknown'
+* **`value`**:
+    - Description: The changed value will be applied.
+    - Type: float | string (percentage)
+    - Required: false
+    - Default: 0
+* **`target`**:
+    - Description: The target of the action.
+    - Type: string
+    - Required: false
+    - Default: 'items\_subtotal' (for the cart) | 'total\_price' (for the item)
+* **`rules`**:
+    - Description: The handling rules for action.
+    - Type: array
+    - Required: false
+    - Default: The `default_action_rules` setting in the configuration file (see [here](https://github.com/JackieDo/Laravel-Cart/wiki/Install-and-Config#default-rules-of-actions))
+* **`extra_info`**:
+    - Description: Store other extended information.
+    - Type: array
+    - Required: false
+    - Default: []
+
+### The attributes of an applied action
+Result of the `applyAction()` method is an object. It contains the attributes that you passed into the `applyAction()` method and has some other special attributes:
+
+* **`hash`**:
+    - Description: The unique identifier of action in the cart.
+    - Type: string
+* **`enabled`**:
+    - Description: Activate state of the action.
+    - Type: boolean
+* **`taxable`**:
+    - Description: Taxable state of action
+    - Type: boolean
+* **`amount`**:
+    - Description: The clacualted amount for the action.
+    - Type: float
+
+Just like added items, these action attributes can also be accessed by the `get()` method or by the corresponding getter. See [here](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#the-attributes-of-added-item).
 
 ## Eloquent model association
 A special feature of Laravel Cart is association an Eloquent model with the cart item in the cart. Let's say you have a `Product` model in your application. With this feature, you can tell the cart that an item in the cart, is associated to a instance `Product` model. That way, you can access your instance of model right from instance of the cart item!
