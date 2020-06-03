@@ -1,5 +1,5 @@
-# Basic usage
-## Working with cart
+## Basic usage
+### Working with cart
 - [The Cart facade](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#the-cart-facade)
 - [Using dependency injection](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#using-dependency-injection)
 - [Name of the carts](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#name-of-the-carts)
@@ -12,7 +12,7 @@
 - [Remove the extended information of the cart](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#remove-the-extended-information-of-the-cart)
 - [Destroy the cart](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#destroy-the-cart)
 
-## Working with item
+### Working with item
 - [Add an item to cart](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#add-an-item-to-cart)
 - [Update the specific cart item](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#update-the-specific-cart-item)
 - [Check for the existence of an item in the cart](https://github.com/JackieDo/Laravel-Cart/wiki/_Basic-usage#check-for-the-existence-of-an-item-in-the-cart)
