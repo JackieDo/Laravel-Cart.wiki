@@ -1228,6 +1228,58 @@ print_r($cart->getTaxAmount());                   // 0
 print_r($cart->getTotal());                       // 360
 ```
 
+#### The order of applying
+As you have known from the `rules` attribute guide, the order of applying affects the calculation of the amount of an action unless you set the `include_calculations` rule for all actions to `null`. The order of applying an action depends on when you use the `applyAction()` method in your source code and the order of the action group.
+
+By default, this package does not specify the order of any action groups, that means no groups will be prioritized. Now, to specify the order of the group, you have two ways:
+
+- Solution 1: Set `action_groups_order` entry in the configuration file (see [here](https://github.com/JackieDo/Laravel-Cart/wiki/Install-and-Config#action-groups-order)). This setting will apply to all carts when initialized.
+- Solution 2: Set action groups order on the fly for each cart using the `setActionGroupsOrder()` method with the syntax:
+
+```php
+/**
+ * Set action groups order for the cart
+ *
+ * @param  array $order The action groups order
+ *
+ * @return $this
+ */
+public function setActionGroupsOrder(array $order = []);
+```
+
+**Example:**
+
+```php
+$cart = Cart::name('shopping');
+
+$cart->setActionGroupsOrder([
+    'seller_discount',
+    'exchange_floor_discount',
+    'service_charge',
+    // ...
+]);
+
+$action1 = $cart->applyAction([
+    'id'    => 1,
+    'group' => 'exchange_floor_discount',
+    // ...
+]);
+
+$action2 = $cart->applyAction([
+    'id'    => 2,
+    'group' => 'seller_discount',
+    // ...
+]);
+
+// $action2 will be considered to be applied before $action1
+print_r($action1->isPreviousOf($action2) ? 'True' : 'False'); // False
+print_r($action1->isBehindOf($action2) ? 'True' : 'False');   // True
+```
+
+**Note:**
+- You may use the above method at any time.
+- This arrangement simply specify the priority of the action groups by listing the group names in descending order of priority.
+
 ## Eloquent model association
 A special feature of Laravel Cart is association an Eloquent model with the cart item in the cart. Let's say you have a `Product` model in your application. With this feature, you can tell the cart that an item in the cart, is associated to a instance `Product` model. That way, you can access your instance of model right from instance of the cart item!
 
