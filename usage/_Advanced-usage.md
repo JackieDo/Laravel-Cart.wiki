@@ -1277,8 +1277,8 @@ print_r($action1->isBehindOf($action2) ? 'True' : 'False');   // True
 ```
 
 **Note:**
-- You may use the above method at any time.
-- This arrangement simply specify the priority of the action groups by listing the group names in descending order of priority.
+- You can set the order of action group at any time.
+- This setting simply specifies the priority of the action groups by listing the group names in descending order of priority.
 
 ## Eloquent model association
 A special feature of Laravel Cart is association an Eloquent model with the cart item in the cart. Let's say you have a `Product` model in your application. With this feature, you can tell the cart that an item in the cart, is associated to a instance `Product` model. That way, you can access your instance of model right from instance of the cart item!
