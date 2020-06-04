@@ -196,7 +196,7 @@ The built-in tax system of Laravel Cart calculates the tax amount through 2 step
 - Step 1: Calculates the taxable amount of all items in the cart (including taxable actions that apply to the item).
 - Step 2: Calculates the taxable amount of applied actions to the cart.
 - Step 3: Calculates the total taxable amount by sum the amounts in steps 1 and 2.
-- Step 4: Calculates the tax amount based on the tax rate and the total taxable amount.
+- Step 4: Calculates the tax amount based on the tax rate and the total taxable amount in step 3.
 
 ### Apply a tax
 **Method syntax:**
