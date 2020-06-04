@@ -108,12 +108,12 @@ $action2 = $item2->applyAction([
 print_r($action1->getAmount());      // -10
 print_r($item1->getTotalPrice());    // 400
 print_r($item1->sumActionsAmount()); // -10
-print($item1->getSubtotal());        // 390
+print_r($item1->getSubtotal());      // 390
 
 print_r($action2->getAmount());      // -20
 print_r($item2->getTotalPrice());    // 400
 print_r($item2->sumActionsAmount()); // -20
-print($item2->getSubtotal());        // 380
+print_r($item2->getSubtotal());      // 380
 
 print_r($cart->getItemsSubtotal());  // 770
 print_r($cart->sumActionsAmount());  // 0
@@ -156,12 +156,12 @@ $action2 = $item2->applyAction([
 print_r($action1->getAmount());      // -40
 print_r($item1->getTotalPrice());    // 400
 print_r($item1->sumActionsAmount()); // -40
-print($item1->getSubtotal());        // 360
+print_r($item1->getSubtotal());      // 360
 
 print_r($action2->getAmount());      // -40
 print_r($item2->getTotalPrice());    // 400
 print_r($item2->sumActionsAmount()); // -40
-print($item2->getSubtotal());        // 360
+print_r($item2->getSubtotal());      // 360
 
 print_r($cart->getItemsSubtotal());  // 720
 print_r($cart->sumActionsAmount());  // 0
