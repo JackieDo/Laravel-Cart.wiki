@@ -12,7 +12,7 @@ Cart::name('shopping.shop_3')->doSomething();
 Cart::name('recently_viewed')->doSomething();
 ```
 
-So you have 4 cart and the `shop_1`,` shop_2` and `shop_3` carts have been grouped into a group called `shopping`. Meanwhile cart `recently_viewed` does not belong to any group.
+So you have 4 carts and the `shop_1`,` shop_2` and `shop_3` carts have been grouped into a group called `shopping`. Meanwhile cart `recently_viewed` does not belong to any group.
 
 **Note:**
 
