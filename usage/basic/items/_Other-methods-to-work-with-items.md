@@ -4,7 +4,7 @@
 
 ```php
 /**
- * Get the cart instance that this items belongs to
+ * Get the cart instance that this item belongs to
  *
  * @return Jackiedo\Cart\Cart
  */
@@ -16,7 +16,7 @@ public function getCart();
 
 ```php
 /**
- * Get value of one or some extended informations of the current node
+ * Get value of one or some extended informations of the current item
  * using "dot" notation.
  *
  * @param  null|string|array $information The information want to get
@@ -77,6 +77,20 @@ public function isTaxable();
 ```
 
 ## For the cart instance
+### Check for the existence of a tax
+**Method syntax:**
+
+```php
+/**
+ * Determines if the item exists in the cart
+ *
+ * @param  string $itemHash The unique identifier of the item
+ *
+ * @return boolean
+ */
+public function hasItem($itemHash);
+```
+
 ### Count the number of added items
 **Method syntax:**
 

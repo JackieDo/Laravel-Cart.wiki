@@ -1,5 +1,5 @@
 ## Update the specific item
-To retrieve an added item, you need to have that item's hash code (the `hash` attribute).
+To update an added item, you need to have that item's hash code (the `hash` attribute).
 
 **Method syntax:**
 

@@ -1,5 +1,5 @@
 ## Remove the specific item
-To retrieve an added item, you need to have that item's hash code (the `hash` attribute).
+To remove an added item, you need to have that item's hash code (the `hash` attribute).
 
 **Method syntax:**
 

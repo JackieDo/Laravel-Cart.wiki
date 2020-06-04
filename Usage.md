@@ -22,11 +22,31 @@
 - [Update added item](https://github.com/JackieDo/Laravel-Cart/wiki/_Update-added-item)
 - [Remove added items](https://github.com/JackieDo/Laravel-Cart/wiki/_Remove-added-items)
 - [Get item details](https://github.com/JackieDo/Laravel-Cart/wiki/_Get-item-details)
-- [Other useful methods](https://github.com/JackieDo/Laravel-Cart/wiki/_Other-useful-methods)
+- [Other useful methods](https://github.com/JackieDo/Laravel-Cart/wiki/_Other-methods-to-work-with-items)
+- [Eloquent model association](https://github.com/JackieDo/Laravel-Cart/wiki/_Eloquent-model-association)
 
 ### 2. Advanced usage
-- [Working with tax](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage#working-with-tax)
-- [Working with actions](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage#working-with-actions)
-- [Eloquent model association](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage#eloquent-model-association)
-- [Event and listener](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage#event-and-listener)
-- [Exceptions](https://github.com/JackieDo/Laravel-Cart/wiki/_Advanced-usage#exceptions)
+#### 2.1. Taxes
+- [Built-in taxing system](https://github.com/JackieDo/Laravel-Cart/wiki/_Built-in-taxing-system)
+- [Apply tax to cart](https://github.com/JackieDo/Laravel-Cart/wiki/_Apply-tax-to-cart)
+- [Retrieve applied taxes](https://github.com/JackieDo/Laravel-Cart/wiki/_Retrieve-applied-taxes)
+- [Update applied tax](https://github.com/JackieDo/Laravel-Cart/wiki/_Update-applied-tax)
+- [Remove applied taxes](https://github.com/JackieDo/Laravel-Cart/wiki/_Remove-applied-taxes)
+- [Get tax details](https://github.com/JackieDo/Laravel-Cart/wiki/_Get-tax-details)
+- [Other useful methods](https://github.com/JackieDo/Laravel-Cart/wiki/_Other-methods-to-work-with-taxes)
+
+#### 2.2. Actions
+- [Concept](https://github.com/JackieDo/Laravel-Cart/wiki/_Action-concept)
+- [Apply action](https://github.com/JackieDo/Laravel-Cart/wiki/_Apply-action)
+- [Retrieve applied actions](https://github.com/JackieDo/Laravel-Cart/wiki/_Retrieve-applied-actions)
+- [Update applied action](https://github.com/JackieDo/Laravel-Cart/wiki/_Update-applied-action)
+- [Remove applied actions](https://github.com/JackieDo/Laravel-Cart/wiki/_Remove-applied-actions)
+- [Control the calculation](https://github.com/JackieDo/Laravel-Cart/wiki/_Control-the-calculation)
+- [Get action details](https://github.com/JackieDo/Laravel-Cart/wiki/_Get-action-details)
+- [Other useful methods](https://github.com/JackieDo/Laravel-Cart/wiki/_Other-methods-to-work-with-actions)
+
+#### 2.3. Events
+- [Working with events](https://github.com/JackieDo/Laravel-Cart/wiki/_Working-with-events)
+
+#### 2.4. Exceptions
+- [Working with exceptions](https://github.com/JackieDo/Laravel-Cart/wiki/_Working-with-exceptions)

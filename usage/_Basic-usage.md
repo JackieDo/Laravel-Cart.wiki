@@ -22,3 +22,4 @@
 - [Remove added items](https://github.com/JackieDo/Laravel-Cart/wiki/_Remove-added-items)
 - [Get item details](https://github.com/JackieDo/Laravel-Cart/wiki/_Get-item-details)
 - [Other useful methods](https://github.com/JackieDo/Laravel-Cart/wiki/_Other-useful-methods)
+- [Eloquent model association](https://github.com/JackieDo/Laravel-Cart/wiki/_Eloquent-model-association)

@@ -43,7 +43,7 @@ By default, the carts created will be used for commercial purposes, ie will cont
 The `none_commercial_carts` setting allows you to specify which carts (by the name) are not for commercial use but used for other purposes such as storing recent viewed items, compared items... They are have no information regarding money.
 
 #### Use built-in tax system
-The `use_builtin_tax` setting allows you to set the default state of using the built-in tax system or not every time you create a new cart.
+The `use_builtin_tax` setting allows you to set the default state of using the built-in taxing system or not every time you initialize the cart.
 
 #### Default tax rate
 The `default_tax_rate` setting is the default tax rate used for each tax of the cart if you do not set the rate attribute every time apply a tax into cart.
