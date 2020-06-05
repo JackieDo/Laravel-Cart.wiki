@@ -40,6 +40,6 @@ By default, this Details Collection always has the following keys:
 - subsections
 - extra_info
 
-If this group contains any commercial carts, this Details Collection will have a key named `total`.
+If this group contains any commercial carts, this Details Collection will have an additional key named `total`.
 
-And if one of the carts of group has activated the built-in taxing system, this Details Collection will have the `subtotal` and `tax_amont` keys.
+And if one of the carts of group has activated the built-in taxing system, this Details Collection will have the additional keys named `subtotal` and `tax_amont`.
