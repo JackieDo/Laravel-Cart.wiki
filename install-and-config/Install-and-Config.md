@@ -15,7 +15,7 @@ Since Laravel 5.5, [service providers and aliases are automatically registered](
 'Jackiedo\Cart\CartServiceProvider',
 ```
 
-> **Note:** From Laravel 5.1, you should write as `Jackiedo\Cart\CartServiceProvider::class,`
+**Note:** From Laravel 5.1, you should write as `Jackiedo\Cart\CartServiceProvider::class,`
 
 - And the final step is add the following line to the `aliases` section in file `config/app.php`:
 
@@ -23,7 +23,7 @@ Since Laravel 5.5, [service providers and aliases are automatically registered](
 'Cart' => 'Jackiedo\Cart\Facades\Cart',
 ```
 
-> **Note:** From Laravel 5.1, you should write as `'Cart' => Jackiedo\Cart\Facades\Cart::class,`
+**Note:** From Laravel 5.1, you should write as `'Cart' => Jackiedo\Cart\Facades\Cart::class,`
 
 ## Configuration
 Before using, you should perform configuration for the package. To be able to set the settings for this package, you need to publish the configuration file with the following command:
@@ -53,15 +53,15 @@ The `default_action_rules` is the default rules attribute of action when you app
 
 The available keys and values ​​of this setting are:
 
-| Key                  | Accepted values                                                               |
-| -------------------- | ----------------------------------------------------------------------------- |
-| enable               | true / false                                                                  |
-| taxable              | true / false                                                                  |
-| allow_others_disable | true / false                                                                  |
-| disable_others       | null / 'previous_actions' / 'same_group_previous_actions' / 'previous_groups' |
-| include_calculations | null / 'previous_actions' / 'same_group_previous_actions' / 'previous_groups' |
-| max_amount           | null / a float number                                                         |
-| min_amount           | null / a float number                                                         |
+| Key                    | Accepted values                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------- |
+| enable                 | true \| false                                                                         |
+| taxable                | true \| false                                                                         |
+| allow\_others\_disable | true \| false                                                                         |
+| disable\_others        | null \| 'previous\_actions' \| 'same\_group\_previous\_actions' \| 'previous\_groups' |
+| include\_calculations  | null \| 'previous\_actions' \| 'same\_group\_previous\_actions' \| 'previous\_groups' |
+| max_amount             | null \| a float number                                                                |
+| min_amount             | null \| a float number                                                                |
 
 These values ​​will be explained in more detail in advanced usage.
 

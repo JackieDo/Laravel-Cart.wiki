@@ -36,6 +36,22 @@ return $recentArticle->getDetails();
 ## Working with Details Collection
 Like the `getDetails()` method of cart instance, the above method allows you to have a complete overview of all information of the added item. However, the number of keys in this Details Collection is not the same for all items, it depends on whether this item belongs to a commercial cart or not.
 
-By default, this Details Collection always has the `hash`, `associated_class`, `id`, `title`, `extra_info` keys.
+By default, this Details Collection always has the following keys:
 
-And if this item belongs to is a commercial cart, this Details Collection will has additional keys `quantity`, `price`, `taxable`, `total_price`, `actions_count`, `actions_amount`, `subtotal`, `options`, `applied_actions` as well as as the item's attributes.
+- hash
+- associated_class
+- id
+- title
+- extra_info
+
+And if this item belongs to is a commercial cart, this Details Collection will have additional keys:
+
+- quantity
+- price
+- taxable
+- total_price
+- actions_count
+- actions_amount
+- subtotal
+- options
+- applied_actions

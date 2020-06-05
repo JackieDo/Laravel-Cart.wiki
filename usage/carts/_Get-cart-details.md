@@ -115,7 +115,7 @@ $groupByTitle = Cart::name('shopping')->getDetails()->items->groupBy('title');
     + **`extra_info`**:
         * Description: The extended information of the cart
         * Type: array
-- If the cart is a commercial cart, this Details Collection will has the following keys as well:
+- If the cart is a commercial cart, this Details Collection will have the following keys as well:
     + **`items_subtotal`**:
         * Description: The sum subtotals of all added items in the cart
         * Type: float
@@ -131,7 +131,7 @@ $groupByTitle = Cart::name('shopping')->getDetails()->items->groupBy('title');
     + **`applied_actions`**:
         * Description: All applied actions to the cart
         * Type: array
-- If the built-in tax system of the cart is enabled, this Details Collection will has more another keys:
+- If the built-in tax system of the cart is enabled, this Details Collection will have more another keys:
     + **`subtotal`**:
         * Description: The subtotal amount of the cart, calculated by the sum of `items_subtotal` and `actions_amount` keys
         * Type: float

@@ -1,5 +1,4 @@
-Just like the cart instance, we can also retrieve detailed information of the cart group as a Laravel Collection with the following syntax:
-
+## Get group details as Laravel Collection
 **Method syntax:**
 
 ```php
@@ -16,3 +15,31 @@ Just like the cart instance, we can also retrieve detailed information of the ca
  */
 public function getGroupDetails($groupName = null, $withCartsHaveNoItems = false, $withItems = true, $withActions = true, $withTaxes = true);
 ```
+
+**Example:**
+
+```php
+$cart = Cart::name('shopping.shop.abc');
+
+// Retrieve details of the 'shopping.shop' group
+$shoppingShopDetails = $cart->getGroupDetails();
+
+// Retrieve details of the 'shopping' group
+$shoppingDetails = $cart->getGroupDetails('shopping');
+```
+
+## Working with Details Collection
+Like the `getDetails()` method of cart instance, the above method allows you to have a complete overview of all information of the cart group.
+
+By default, this Details Collection always has the following keys:
+
+- type
+- name
+- items_count
+- quantities_sum
+- subsections
+- extra_info
+
+If this group contains any commercial carts, this Details Collection will have a key named `total`.
+
+And if one of the carts of group has activated the built-in taxing system, this Details Collection will have the `subtotal` and `tax_amont` keys.
