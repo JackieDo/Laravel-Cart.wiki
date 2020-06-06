@@ -1,0 +1,1 @@
+The documentation has now been moved to the [new address](https://jackiedo.github.io/Laravel-Cart).

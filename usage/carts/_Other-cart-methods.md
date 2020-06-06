@@ -1,1 +1,0 @@
-In addition to the methods described above the cart instance also has other methods, but they will be covered in other instructions later.
